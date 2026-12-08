@@ -1,0 +1,6 @@
+﻿poliklinik_id,poliklinik,blok_kat,sabah_baslangic,sabah_bitis,ogle_arasi,ogleden_sonra_baslangic,ogleden_sonra_bitis,gunluk_slot_sayisi,doktor_sayisi,aktif_mi
+1,Dahiliye,A Blok - 1. Kat,09:00,12:00,12:00 - 13:30,13:30,17:00,8,2,1
+2,Kardiyoloji,A Blok - 2. Kat,09:00,12:00,12:00 - 13:30,13:30,17:00,8,2,1
+3,Göz Hastalıkları,B Blok - 1. Kat,09:00,12:00,12:00 - 13:30,13:30,17:00,8,2,1
+4,Kulak Burun Boğaz,B Blok - 2. Kat,09:00,12:00,12:00 - 13:30,13:30,17:00,8,2,1
+5,Ortopedi,C Blok - Zemin Kat,09:00,12:00,12:00 - 13:30,13:30,17:00,8,2,1
