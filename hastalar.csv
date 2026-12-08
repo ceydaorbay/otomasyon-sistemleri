@@ -1,501 +1,1001 @@
-﻿hasta_id,ad_soyad,yas,cinsiyet,telefon,sehir,tercih_zaman
-1,Aral Kâzime Yüksel,21,Kadın,02181960013,New Nazlihan,Farketmez
-2,Seha Akar,49,Erkek,+90(637)940-2654x2351,South Dayarstad,Sabah
-3,Yrd. Doç. Kardelen Aynilhayat Gül,31,Kadın,+90(816)184-9593x103,Bozerkbury,Farketmez
-4,Nurseda Laika Ertaş,72,Kadın,(255)341 9283,South Çerçi,Sabah
-5,Çolpan Bilgin Tarhan,29,Kadın,(030)564 1395,Lake Esna,Sabah
-6,Dr. Sevican Evde Eraslan Yaman,82,Kadın,08849696532,Çorluton,Farketmez
-7,Fayize Fermuta Çetin,43,Kadın,916 6 978,Hurşidetown,Farketmez
-8,Us Sadittin İnönü,46,Erkek,0514-627 0482,Port Pembesinport,Öğleden Sonra
-9,Birgit Karaer İnönü Aksu,18,Erkek,+90(809)570-1543x0391,Lake Divanland,Sabah
-10,Başok Ülker,61,Erkek,+90(824)896-3834x657,Demirbury,Öğleden Sonra
-11,Banü Naide Yıldırım Zengin,45,Kadın,+90(393)010-3105x1834,Bilirside,Öğleden Sonra
-12,Ülke Durdu,29,Kadın,+90(376)311-6566x701,South Şamihamouth,Öğleden Sonra
-13,Huban Gülfeza Akar,63,Kadın,+90(726)247-3178x1080,Port Necmettinburgh,Öğleden Sonra
-14,Nurullah Güçlü,23,Erkek,06026064746,Mançoborough,Farketmez
-15,Duracan Yorulmaz,33,Erkek,+90(050)097-8820x8121,Lake Nazlimfurt,Öğleden Sonra
-16,Üge Hinet Zengin,55,Kadın,+90(916)9985435,West Özinal,Farketmez
-17,Ufukay Şensoy,42,Erkek,0751-079 9118,New Ruhsat,Farketmez
-18,Nebiha Akgündüz,23,Kadın,+90 (354) 2784980,Sirapville,Farketmez
-19,Kardelen Demir,55,Kadın,+90 (824) 4935348,Eraslanton,Sabah
-20,Safinaz Kısmet Türk,30,Kadın,+90(524)2786801,Lake Gençayside,Öğleden Sonra
-21,İyiyürek Arsoy,76,Erkek,+90(262)045-0533x1586,East Günkurt,Farketmez
-22,Kırat Yıldırım,38,Erkek,0563 421 60 73,Port Banü,Öğleden Sonra
-23,Çev. İldem Çetin,44,Erkek,03036541458,Tarhanside,Farketmez
-24,Bay Barışcan Akgündüz,27,Erkek,0294-019 6556,South Mehrigülborough,Farketmez
-25,Aynımah Demirel Şafak,49,Kadın,+90(883)5615951,Ferhanport,Sabah
-26,Günver Gülen,66,Erkek,0823-662 9946,West Serverborough,Öğleden Sonra
-27,Prof. İde Şemsinisa Şensoy Hayrioğlu,59,Kadın,+90(773)872-1489x513,Muktedirborough,Sabah
-28,Aral Türk,22,Kadın,07917693676,East Sevdinar,Öğleden Sonra
-29,Çapkan Bilge,52,Erkek,+90 (632) 8708317,Port Benice,Sabah
-30,Prof. Selmin Şeyda Alemdar,58,Kadın,+90(687)277-4348x7347,Lake Serhatmehmetbury,Sabah
-31,Hakikat Hayrioğlu,68,Erkek,+90(122)362-3166x5876,East Şahinbeyfurt,Farketmez
-32,Çoğay Durdu,36,Erkek,705 4 668,South Mevlüt,Öğleden Sonra
-33,Seblâ Soylu Yıldırım,49,Kadın,562 7 298,South Müjdeshire,Farketmez
-34,Atatöre Şensoy,72,Erkek,272 0 465,South Tunçboğa,Farketmez
-35,Prof. Kasim Aslan,64,Erkek,417 0 805,Lake Beren,Sabah
-36,Asu Akça,83,Kadın,03092327193,Sezerview,Öğleden Sonra
-37,Uz. Şelâle Şemsinisa Korutürk,24,Kadın,+90 (241) 9049663,New Yaşarbury,Sabah
-38,Menfeat Şamiha Sezgin,38,Kadın,+90 (905) 8651850,Alemdarfort,Farketmez
-39,Mengüç Işıkay Şener,26,Erkek,+90(262)849-8776x945,Port Candeniz,Öğleden Sonra
-40,Muratcan Yüksel,77,Erkek,+90(996)507-5273x545,Müşüreview,Farketmez
-41,Pirahmet Akça,19,Erkek,01367837770,West Mirbadinfurt,Farketmez
-42,Meryeme İklim Arsoy Güçlü,52,Kadın,+90(856)855-7444x3135,Lake Günebakanburgh,Farketmez
-43,Doğuhan Zennun Güçlü Aslan,32,Erkek,+90(941)343-5240x8240,New Sittikberg,Öğleden Sonra
-44,Dr. Abdürreşit Server Arslan,38,Erkek,+90(775)204-7116x719,East Gençayshire,Öğleden Sonra
-45,Binay Yüksel Demir,51,Kadın,+90(699)938-6774x9649,New Demirokborough,Farketmez
-46,Kardelen Bidayet Aksu Yüksel,82,Kadın,0812 067 97 40,West Çolpan,Sabah
-47,Yadigar Bilge,82,Erkek,+90(134)936-1832x421,East Tanyolaçshire,Farketmez
-48,Sehel Demir Ertaş,37,Kadın,0648-877 1906,Necvaview,Öğleden Sonra
-49,Buşra Bilgin,85,Kadın,+90(490)2787429,Şenerfort,Sabah
-50,Nazlim Hidir Seven,80,Erkek,(512)567 4680,Çorlumouth,Sabah
-51,Muvahhide Demir Öcalan,64,Kadın,808 7 603,Oluşfort,Öğleden Sonra
-52,Prof. Ayçan Bilir Aslan,25,Kadın,+90(247)710-9324x8086,East Edgübaymouth,Sabah
-53,Feden Teybet İhsanoğlu,28,Kadın,0846-773 7826,New Fermuta,Farketmez
-54,Arifcan Aslan,26,Erkek,584 0 449,Bilgeberg,Farketmez
-55,Arş. Gör. Süsen Ergül Şama,34,Kadın,+90(867)533-9636x0576,Ülkerberg,Farketmez
-56,Bay Başay Onuker Zengin,39,Erkek,(171)870 2621,Çetinview,Öğleden Sonra
-57,Yrd. Doç. Vafir Gülen,45,Erkek,+90 (586) 5780913,Muvaffakland,Farketmez
-58,Dr. Cemiyle Selvi Aksu Sezer,57,Kadın,0005-045 5623,Durduburgh,Öğleden Sonra
-59,Cannur Çorlu,74,Erkek,937 9 237,Ballıview,Farketmez
-60,Ülfet Ertaş,33,Erkek,0821-759 4647,Korkmazalpfurt,Sabah
-61,Dr. Havali Kısakürek Durdu,26,Kadın,(944)064 0909,Karadenizport,Öğleden Sonra
-62,Şemsinisa Nefaret Bilgin Şener,47,Kadın,09421047095,North Suat,Farketmez
-63,Doç. Ruhugül Gökçe Akar,18,Kadın,0858 842 47 45,South Binbaşarberg,Sabah
-64,Permun Çolpan Arsoy Çorlu,47,Kadın,048 1 754,Alemdarstad,Sabah
-65,Hasgül Siti Yıldırım,60,Kadın,+90(593)174-6120x0471,East Günverberg,Sabah
-66,Öğr. Niğmet Zeride Seven Zengin,53,Kadın,0617 964 05 37,Akçabury,Farketmez
-67,Dr. Uzbay Arsoy,45,Erkek,+90(506)431-7139x0053,Port Kutgün,Farketmez
-68,Behiza Çevregül Bilir Zengin,78,Kadın,03529042284,North Seçgül,Sabah
-69,Behrem Yılmaz,70,Erkek,(395)024 0268,Lake Başhanfort,Sabah
-70,Prof. Nevsale Zorlu Zengin,30,Kadın,+90 (783) 9084700,Akdenizfurt,Farketmez
-71,Uzbay Sakarya,63,Erkek,+90(711)592-1249x985,Tevetoğluhaven,Öğleden Sonra
-72,Mutluhan Zorlu,77,Erkek,118 3 673,Şamamouth,Farketmez
-73,Öğr. Canfeza Mihriye Şafak Hayrioğlu,30,Kadın,0527-111 1615,New Baydu,Sabah
-74,Dr. Bayruhan Seven,61,Erkek,(604)945 1983,Lake Deryanur,Sabah
-75,Deryanur Necilal Akdeniz Durmuş,42,Kadın,(149)368 9980,Alsoyburgh,Sabah
-76,Yadigar İnönü,35,Erkek,0550-229 6120,Lake Gülsevilborough,Öğleden Sonra
-77,Öğr. Servinaz Nasiba Aksu Arsoy,53,Kadın,0599-102 2901,Asliyechester,Öğleden Sonra
-78,Yrd. Doç. Selime Seven Aslan,27,Kadın,08156149784,East Özgürton,Öğleden Sonra
-79,Gülsevil Hançer,24,Kadın,02445107622,Duranbury,Farketmez
-80,Dr. Permun Aylil Şafak,29,Kadın,+90(715)9696641,Yıldırımmouth,Sabah
-81,Sevla Karadeniz,70,Kadın,(161)369 6816,Umutcanbury,Öğleden Sonra
-82,Prof. Büget Erdoğan,45,Erkek,+90(188)355-2312x4329,Port Sevcan,Öğleden Sonra
-83,Görsev Tayyibe Ertaş,39,Kadın,+90(995)527-1774x490,Ferinazland,Öğleden Sonra
-84,Sevsevil Dumanlı Türk,67,Kadın,+90(541)1998679,South Mahigülborough,Öğleden Sonra
-85,Yrd. Doç. Nesip Zorlu,54,Erkek,0071 518 20 37,Fırathaven,Öğleden Sonra
-86,Jankat Arsoy,37,Erkek,0665-905 1518,Arslanview,Sabah
-87,Güçyeter Çorlu,45,Erkek,0546 291 48 65,Lake Zülfüye,Sabah
-88,Safinaz Tüzenur Arsoy,58,Kadın,+90(542)3573322,West Derkayhaven,Sabah
-89,Nades Akgündüz,79,Kadın,0962 229 27 06,Temimebury,Farketmez
-90,Yrd. Doç. Lüfen İnönü Korutürk,25,Kadın,+90(383)473-5977x468,Aksuborough,Farketmez
-91,Hurşide Yorulmaz,41,Kadın,+90(581)814-1247x826,East Aysemastad,Sabah
-92,Ruhide Yorulmaz,48,Kadın,853 6 153,West Demirizmouth,Öğleden Sonra
-93,Ergül Türk,49,Kadın,0727-790 1043,New Şahnuray,Farketmez
-94,Dr. Mahter Havse Hançer Demir,28,Kadın,+90(369)7117980,Lake Ferihan,Öğleden Sonra
-95,Mehmetzahir Yılmaz,51,Erkek,(396)218 5188,South Bilginurton,Sabah
-96,Karaer Eraslan,48,Erkek,+90(515)3195205,Sanavberburgh,Öğleden Sonra
-97,Doç. Nihai Telim Akçay,34,Erkek,0170 430 30 54,Alemdarside,Farketmez
-98,Çev. Aksöğüt Çağdan Şensoy,76,Erkek,04505415667,Şamaburgh,Öğleden Sonra
-99,Doç. Tercan Arsoy İhsanoğlu,19,Kadın,+90(416)169-2845x1154,Aybetchester,Öğleden Sonra
-100,Selvi Ergül,27,Kadın,+90(059)640-1658x202,Türkberg,Farketmez
-101,Hatin Nihan Arsoy,82,Kadın,909 2 755,İnönüland,Öğleden Sonra
-102,Yurdaser Arsoy,62,Kadın,543 1 027,Çamurcuoğluside,Sabah
-103,Kadınana Jaruthip Demirel,65,Kadın,+90(394)731-2172x715,Özbilgeland,Öğleden Sonra
-104,Melûl Akdeniz Aksu,74,Kadın,0583 132 37 05,Besteside,Farketmez
-105,Tanpınar Akgündüz,85,Erkek,+90 (146) 7866912,Samahatland,Sabah
-106,Öğr. Uraltay Pirahmet Ergül,31,Erkek,0892 268 01 82,Gürelcemburgh,Sabah
-107,Doç. Ebuakil Ergül,32,Erkek,+90(414)384-2498x1829,East Sevsevil,Sabah
-108,Av. Özdeş Aykut Alemdar,52,Kadın,+90(109)4396907,Salimetport,Öğleden Sonra
-109,Öğr. Rayla Hançer Ertaş,61,Kadın,+90 (027) 6773592,İhsanmouth,Sabah
-110,Öğr. Bedri İnönü,82,Erkek,(881)537 1473,North Azettin,Öğleden Sonra
-111,Kayıt Bilge,24,Erkek,325 9 532,Zorlumouth,Sabah
-112,Çev. Oldağ Ahsen Çorlu,53,Erkek,873 3 950,West Emişfort,Sabah
-113,Zehranur Yılmaz Akdeniz,60,Kadın,+90 (624) 5650609,West Hurşide,Sabah
-114,Aru Kısakürek,38,Erkek,+90(784)991-2165x5852,New Feyha,Farketmez
-115,Onat Türk,72,Erkek,+90(025)7872982,Nirgülmouth,Farketmez
-116,Pekkan Mansız,32,Kadın,0958-887 9470,Törelville,Sabah
-117,Yrd. Doç. Meveddet Arziye Tevetoğlu Güçlü,22,Kadın,0993-097 2896,Port Tülin,Öğleden Sonra
-118,Atanur Ümmahan Akça Sezer,73,Kadın,+90 (307) 5626368,Bilgeton,Sabah
-119,Vezrife Bilir,57,Kadın,+90(578)652-7858x5497,East Sağıt,Öğleden Sonra
-120,Hadrey Akça Hançer,63,Kadın,0375-758 4419,Akçayfurt,Sabah
-121,Prof. Eşim Masume Türk,31,Kadın,0157-473 3848,Evcimenville,Öğleden Sonra
-122,Eraycan Aliihsan Ülker Akçay,37,Erkek,+90(330)165-7120x8267,Şensoyborough,Sabah
-123,Mujde Arslan Şensoy,40,Kadın,+90(193)8026206,Akçayport,Öğleden Sonra
-124,Akise Hançer,40,Kadın,+90 (547) 8872874,Port Ebuakil,Farketmez
-125,Uz. Yönetmen Ertaş,70,Erkek,0205-493 2966,Candenizfurt,Farketmez
-126,Güldam Esengün Güçlü,52,Kadın,(304)637 4549,West Serfinazstad,Sabah
-127,Balca Durgadin Ertaş Hançer,66,Kadın,0684 145 93 32,Mançomouth,Sabah
-128,Öğr. Vâlâ Durmuş,46,Erkek,+90(833)918-7851x910,New Günsel,Sabah
-129,Burakhan Hayrioğlu,62,Erkek,+90(713)971-8707x2867,New Begimport,Öğleden Sonra
-130,Perinur Eraslan,46,Kadın,+90(391)0651801,Türkport,Sabah
-131,Uz. Erbay Sabır Arsoy Akçay,69,Kadın,766 1 825,East Günverfurt,Öğleden Sonra
-132,Yurdanur Bilgin,26,Erkek,+90(047)8686337,Gönenview,Öğleden Sonra
-133,Yolal Çoğay Demir Türk,83,Erkek,903 3 119,South Nalânton,Öğleden Sonra
-134,Zihni Alaeddin Gülen Dumanlı,21,Erkek,08302843959,Nehipport,Sabah
-135,Tuğrulhan Fırat,40,Erkek,06440892687,West Sanurfurt,Farketmez
-136,Doç. Kızıltunç Seven,22,Erkek,0462 873 34 27,New İlsuchester,Sabah
-137,Kerman Yüksel,62,Erkek,0351-751 8304,Tarhanton,Farketmez
-138,Coşkun Ülfet İnönü,73,Erkek,+90(373)540-3317x3936,New Toktuğ,Farketmez
-139,Nurseda Ertaş Duran,67,Kadın,(445)877 1753,Teberchester,Farketmez
-140,Özbilge Bilge,50,Kadın,02048996423,Müniffurt,Sabah
-141,Omaca Satrettin Şensoy Akça,18,Erkek,(477)725 2287,New Salimet,Farketmez
-142,Yazgül Türk,64,Kadın,+90 (006) 2312038,Arsoyton,Öğleden Sonra
-143,Dr. Talibe Yıldırım Yılmaz,60,Kadın,+90(860)084-8408x6211,East Kayıt,Farketmez
-144,Ğanim Ergül,33,Erkek,0615-679 3341,North Ürfettinfurt,Farketmez
-145,Savni Güçlü,82,Erkek,+90(021)7659180,East Yeşil,Öğleden Sonra
-146,Çev. Alattin Arıel Tarhan,59,Erkek,0890-250 3926,West Günkurtshire,Öğleden Sonra
-147,Semender İyiyürek Akdeniz Kısakürek,34,Erkek,+90(562)185-0163x1599,Öcalanmouth,Sabah
-148,Temuçin Aslan,66,Erkek,+90(735)866-2961x943,North Sadatberg,Farketmez
-149,Doç. Feden Oluş Hayrioğlu Arsoy,56,Kadın,+90 (104) 7541212,Dumanlıside,Öğleden Sonra
-150,Dr. Armahan Bitül Ergül Durmuş,56,Kadın,+90 (995) 6046618,New Gülder,Öğleden Sonra
-151,Nurseda Aksu,73,Kadın,0444 721 26 46,Dilfezaland,Farketmez
-152,Çev. Erdibay Gül,77,Erkek,+90(993)712-4065x965,Şamachester,Öğleden Sonra
-153,Ginyas Hayrioğlu,45,Erkek,07526547935,Aslanfurt,Farketmez
-154,Dr. Seler Akar,39,Erkek,+90(280)737-4167x2434,Lake Şehamet,Farketmez
-155,Dr. Seniha Şahnuray Güçlü Zengin,54,Kadın,886 8 058,North Olcastad,Farketmez
-156,Topuz Mansız,29,Erkek,+90(965)6101438,South Çaltı,Sabah
-157,Müzekker Öcalan,46,Erkek,+90(250)714-6112x5457,New Dilara,Sabah
-158,Öğr. Canseven Sefer Gül,21,Kadın,+90(514)010-5123x828,West Kandef,Sabah
-159,Öğr. Hansultan Rana Şener Akçay,78,Kadın,0660 937 96 60,East Sağcan,Farketmez
-160,Ürper Ceyhun Sezgin,76,Kadın,+90(255)371-4785x9696,West Yahşikanmouth,Öğleden Sonra
-161,Melaha Çamurcuoğlu,67,Kadın,+90 (251) 3412528,Sevenberg,Öğleden Sonra
-162,Mansurali Akçay,49,Erkek,+90(828)274-2257x905,South Esentürkborough,Sabah
-163,Arş. Gör. Tülin Taçnur Seven Tarhan,31,Kadın,+90(677)219-0340x438,Halidunmouth,Öğleden Sonra
-164,Arş. Gör. Umuşan Demir Durdu,40,Kadın,+90 (485) 8078361,West Annak,Farketmez
-165,Çev. Hidir İdiris Çorlu,24,Erkek,+90(133)959-6292x330,Gülzadiyeview,Farketmez
-166,Muvahhide Demirel,33,Kadın,0494-812 6042,East Feza,Öğleden Sonra
-167,Av. Hoşkadem Pekkan Soylu,77,Kadın,0946 671 16 84,Ayşeanafort,Farketmez
-168,Yrd. Doç. Abdulgazi Bilge,74,Erkek,+90 (751) 8636374,Semendermouth,Farketmez
-169,Selâtin Akdeniz,75,Erkek,+90(500)170-1277x063,Lake Tahir,Sabah
-170,Eskinalp Çorlu,75,Erkek,(415)206 4361,North Mefarettinfort,Öğleden Sonra
-171,Emine. İzel Bilgin,53,Kadın,+90(700)516-2713x6111,Yılmaport,Farketmez
-172,Kaygusuz Öcalan,48,Erkek,0218 909 27 53,South Nurey,Öğleden Sonra
-173,Av. Duracan Atnan Akçay,27,Erkek,+90 (219) 6565234,East Hurşideport,Farketmez
-174,Şemsettin Akdeniz,48,Erkek,0389-836 4037,Demirbury,Öğleden Sonra
-175,Dr. Suphi Arkut Fırat,58,Erkek,+90(552)6965827,North Muarraland,Farketmez
-176,Kadınana Bilir,35,Kadın,+90(068)4866618,West Börteçin,Sabah
-177,Beste Zorlu Çamurcuoğlu,67,Kadın,02856914630,North Akyıldız,Farketmez
-178,Servinaz Şevketfeza Tevetoğlu,45,Kadın,+90(421)0202758,Güçyeterstad,Sabah
-179,Çamok Öcalan,70,Erkek,0105-648 1491,Ertaşhaven,Öğleden Sonra
-180,Bay Omaca Akdeniz,71,Erkek,0524 191 38 00,East Aydınbeyfort,Sabah
-181,Öğr. Fatigül Gül İhsanoğlu,71,Kadın,+90(863)5365419,Eneshaven,Öğleden Sonra
-182,Gül Bilgin,66,Kadın,+90(061)744-5187x0534,Oluşbury,Öğleden Sonra
-183,Okt. İslime Soylu Öcalan,63,Kadın,08320603850,Abdulgazifurt,Öğleden Sonra
-184,Ağmur Bilir,71,Erkek,+90(367)024-1038x6571,New Ertuncayfurt,Farketmez
-185,İsra Özpetek Yorulmaz,80,Kadın,234 4 565,Aytözview,Sabah
-186,Arıel Derkay Yaman Öcalan,73,Erkek,+90 (212) 7756185,South Tarancı,Öğleden Sonra
-187,Çev. Dursadiye Çorlu Aksu,67,Kadın,0903-521 3568,Lake Sühaview,Öğleden Sonra
-188,Akdurmuş Akça,39,Erkek,788 3 171,North Akalan,Öğleden Sonra
-189,Güzey Yaman,21,Kadın,06519941013,Sezginberg,Öğleden Sonra
-190,Müret Dürrüşehvar Türk,28,Kadın,+90(029)667-0662x532,Sedamouth,Farketmez
-191,Akmaner Mansız,35,Erkek,04768701462,Akarhaven,Öğleden Sonra
-192,Zilfa Altınbike Kısakürek Çetin,24,Kadın,(787)598 5642,West Nafilebury,Öğleden Sonra
-193,Ürfettin Öcalan,59,Erkek,0078-593 2133,Gülözgeton,Sabah
-194,Sevindik Şehamet Sezgin Kısakürek,59,Erkek,(223)955 9059,New Karataş,Öğleden Sonra
-195,Arş. Gör. Gökçil Cannur Soylu,53,Erkek,+90(103)9308705,Port Ermutlu,Öğleden Sonra
-196,Doç. Cantez Çamurcuoğlu,28,Erkek,(002)921 8515,Zenginville,Öğleden Sonra
-197,Çev. Musaffa Erem Aksu,24,Kadın,752 8 953,South Tansığ,Öğleden Sonra
-198,Elamiye Akçay Gül,26,Kadın,+90(969)0295939,South Fatihmouth,Farketmez
-199,Havse Nazlihan Hayrioğlu,21,Kadın,0157 043 31 54,Lake Abdulgaziton,Sabah
-200,Öğr. Sabihe Fitnat Akgündüz Seven,20,Kadın,+90(658)617-9327x104,West Rasulville,Farketmez
-201,Natalia Gelengül Akgündüz,48,Kadın,218 1 599,Demireltown,Sabah
-202,Tunçboğa Aksu,32,Erkek,201 5 336,Sezenport,Farketmez
-203,Havse Sakarya Yorulmaz,77,Kadın,987 2 050,Çorluport,Farketmez
-204,Öğr. Aytek Akatay Bilir,65,Erkek,0417 146 77 41,Akçaystad,Sabah
-205,Okt. Güldünya Semat Türk Eraslan,38,Kadın,+90(743)490-2115x869,New Bayman,Öğleden Sonra
-206,Av. Yasemen Rıfkıye Duran Tarhan,21,Kadın,+90(937)416-0898x992,Port Aykutburgh,Öğleden Sonra
-207,Dirlik Sezgin,68,Erkek,02061632945,North Örikside,Farketmez
-208,Arş. Gör. Mücevher Kübran Fırat Ertaş,27,Kadın,+90(998)6162299,North Kifayeville,Farketmez
-209,Zebirce Akgündüz Ergül,31,Kadın,467 9 970,West Ümmet,Farketmez
-210,Tatu Tevetoğlu,33,Erkek,065 3 074,Akçasumouth,Farketmez
-211,Mezide Aslan Karadeniz,62,Kadın,+90(132)475-4691x373,Korutürkfort,Farketmez
-212,Av. Alpin Zorlu,65,Erkek,0148 628 90 23,Port Barışcan,Sabah
-213,Akif Mücellib Yorulmaz Çamurcuoğlu,19,Erkek,(345)786 1035,Tevetoğlumouth,Öğleden Sonra
-214,Nehip Zengin,31,Erkek,+90(552)414-0602x9333,West Semine,Öğleden Sonra
-215,Oğurata Yıldırım,76,Erkek,+90(722)9034944,Akçayfurt,Farketmez
-216,Öğr. Hümeyra Günver Ertaş,73,Kadın,0896-910 8589,Sücaettinville,Sabah
-217,Dr. Halidun Eyyüp Şener,79,Erkek,(444)328 3096,Tülinberg,Öğleden Sonra
-218,Turabi Soylu,52,Erkek,0466-609 9353,Çamurcuoğlustad,Öğleden Sonra
-219,Gelengül Karadeniz Ülker,29,Kadın,+90(241)724-8251x3534,Çetinmouth,Öğleden Sonra
-220,Çev. Sonad Arslan,49,Erkek,+90(170)999-1738x168,İlterişton,Öğleden Sonra
-221,Beren Akar,61,Erkek,(697)252 1752,Risaletton,Sabah
-222,Musafet Aslan,59,Erkek,02927129666,Güçlüfurt,Sabah
-223,Aktemür Duran,45,Erkek,05058300335,Erkinelville,Öğleden Sonra
-224,Onurcan Zengin,61,Erkek,0210-447 8985,Akgündüzberg,Öğleden Sonra
-225,Öğr. Idık İnönü,19,Erkek,02603323098,North Yümun,Farketmez
-226,Nurey Akgündüz,28,Kadın,0890-901 0016,Kısakürekville,Sabah
-227,Nehip Sezer,80,Erkek,0304 618 49 92,Karadenizville,Farketmez
-228,Limon Dilsitan Çetin,78,Kadın,+90 (739) 3483564,North Hayrünnisa,Farketmez
-229,Öğr. Uçan Noman Şama,75,Erkek,00011972181,West Satıabury,Sabah
-230,Çev. Kardelen Ertaş Yorulmaz,55,Kadın,+90 (204) 5561100,Lake Sefer,Sabah
-231,Gürarda Ergül,49,Erkek,+90(941)552-1667x467,Şensoyburgh,Öğleden Sonra
-232,Bekbay Vaysal Gül,78,Erkek,+90(216)9797296,Nihantown,Farketmez
-233,Nurcan Çamurcuoğlu,72,Erkek,+90(167)014-5089x935,South Silanurbury,Farketmez
-234,Okt. Tükelalp Ulutay Şensoy,63,Erkek,289 0 028,Akdenizfort,Farketmez
-235,Arıel İnönü,52,Erkek,+90(535)408-3866x317,Sezginshire,Öğleden Sonra
-236,Dr. Oliver Muhammet Hayrioğlu,47,Erkek,+90 (701) 6608801,Feryasside,Sabah
-237,Sevgen Nasiba Arsoy Alemdar,58,Kadın,+90(375)8997571,Port Sevsevilbury,Sabah
-238,Nasiba Ergül,42,Kadın,0885-102 7261,Neşrinborough,Sabah
-239,Baykan Şevket Gülen Bilir,53,Erkek,+90(351)609-1779x827,New Şöhretton,Farketmez
-240,Şafii Zengin,30,Erkek,+90(829)221-6995x866,West Özokçu,Sabah
-241,Çev. Mutasım Sezgin,47,Erkek,0269 848 58 33,New Ümmahan,Öğleden Sonra
-242,Nazi Çamurcuoğlu Tarhan,56,Kadın,0288 515 87 99,Tarhanside,Sabah
-243,Sadiye Sezgin Yılmaz,53,Kadın,+90(106)200-3424x4204,Port Hafıza,Sabah
-244,Neval Alemdar,55,Kadın,+90(198)386-3840x666,Hoşkademton,Farketmez
-245,Hüda Akar,80,Kadın,+90(359)893-3472x122,South Atalaychester,Sabah
-246,Çisem Eraslan Yaman,54,Kadın,0940 572 02 59,Port Pembesinport,Öğleden Sonra
-247,Prof. Serol Satrettin Ergül,74,Erkek,+90 (583) 2818268,Çorlustad,Öğleden Sonra
-248,Gülşeref Müret Şama Arsoy,24,Kadın,0398-780 1573,North Tüzenur,Öğleden Sonra
-249,Öğr. Özpınar Akça,32,Erkek,+90 (648) 4085887,Türkport,Sabah
-250,Günden Oğuzman Çorlu Akça,80,Erkek,+90 (288) 0133613,Şensoyland,Sabah
-251,Anka Ertaş,37,Kadın,(011)024 8193,Ğanimfurt,Sabah
-252,Dr. Kutay Mengüç Hayrioğlu,28,Erkek,+90(618)0919015,West Varlıkport,Sabah
-253,Lezize Sefer Kısakürek,71,Kadın,072 8 326,Rezinberg,Farketmez
-254,Nurda Akça Yılmaz,84,Kadın,+90(821)009-9688x1435,South Sebigül,Öğleden Sonra
-255,Boztaş Akçay,74,Erkek,09431290878,West Tagangülland,Öğleden Sonra
-256,Aytuna Akar,57,Erkek,+90(552)314-9135x775,Yurtsevenshire,Farketmez
-257,Özgün Durdu,30,Kadın,(562)053 3645,Lake Şeref,Sabah
-258,Öğr. Seyhan Semat Ergül,51,Kadın,0781-291 4283,Şermanland,Farketmez
-259,Altınbike Türknur Şener,38,Kadın,+90(996)9308488,Şensoyberg,Sabah
-260,Öğr. Habibe İnsaf Gül,27,Kadın,0278-816 5803,Port Gilman,Sabah
-261,Semat Aksu,70,Kadın,0992 750 37 31,Zennunbury,Öğleden Sonra
-262,Türkmen Bilir,55,Erkek,+90(567)700-5184x4989,South Serfinaz,Sabah
-263,Okt. İmrihan Besey Fırat Eraslan,54,Kadın,386 5 577,New Ezgütekinmouth,Farketmez
-264,Efser Erdoğan,76,Erkek,+90(432)225-9136x5177,Bilirshire,Sabah
-265,Revza Yıldırım,51,Kadın,00299228092,East Pehlilburgh,Farketmez
-266,Yrd. Doç. Özdeş Altınbike Akgündüz Gül,72,Kadın,0137-977 2369,Port Mevlüdiye,Sabah
-267,Umuşan Eraslan,37,Kadın,0579 913 66 21,East Gülerhaven,Öğleden Sonra
-268,Av. Fatigül Şelâle Sakarya Akçay,27,Kadın,+90(990)881-1729x806,Arsoyton,Sabah
-269,Öğr. Sümerya Nurser Ergül Zengin,57,Kadın,+90 (624) 7314986,Karlukhantown,Farketmez
-270,Seyfullah Fırat,74,Erkek,+90 (806) 3565126,Razıside,Sabah
-271,Selvi Arsoy,56,Erkek,0636-887 2588,Eraslanport,Farketmez
-272,Prof. Yalgın Gülen,52,Erkek,0137 213 86 58,East Övertown,Farketmez
-273,İlkim Beyzade Güçlü,74,Erkek,114 3 519,Lake Ökkaşfurt,Sabah
-274,Şahinder Yorulmaz Akça,73,Kadın,0770 384 30 98,New Hanedan,Farketmez
-275,Ilgı Yüksel,50,Erkek,+90(214)6566938,Lake Âlemşahland,Sabah
-276,Zülfüye Lüfen Gül,47,Kadın,+90(955)439-3769x0426,New Beyzadehaven,Farketmez
-277,Narhanim Akça Demir,52,Kadın,+90(489)476-9735x7790,Demirview,Farketmez
-278,Nursim Gürten Tarhan,40,Kadın,05658804341,Tarhanmouth,Öğleden Sonra
-279,Sayin Cavit Güçlü,53,Erkek,(539)423 7333,Kırgızbury,Sabah
-280,İyiyürek Erenalp Karadeniz Mansız,80,Erkek,(211)179 0807,Nurşanmouth,Sabah
-281,Yrd. Doç. Evcimen Okanay Akçay,62,Erkek,+90(463)920-8678x0856,South Ensari,Öğleden Sonra
-282,Okt. Uçbeyi Abdülcemal Yılmaz,59,Erkek,06915594284,West Birben,Farketmez
-283,Okt. Gülcegün Teybet Şafak,38,Kadın,06556472929,Port Demiryürek,Öğleden Sonra
-284,Ülfet Yüksel,81,Erkek,+90(663)227-0267x2885,Hançerview,Öğleden Sonra
-285,Korkmazalp Sakarya,22,Erkek,0034 717 54 55,Uçantown,Öğleden Sonra
-286,Dr. Necva Şelâle Akar Durdu,58,Kadın,+90(245)587-7169x4722,Şanlıshire,Öğleden Sonra
-287,Şendoğan Çamurcuoğlu,32,Erkek,+90 (125) 3554496,Avunçstad,Öğleden Sonra
-288,Öğr. Fügen Akçay Akdeniz,77,Kadın,+90(234)1326111,Durmuşton,Öğleden Sonra
-289,Permun Fırat,42,Kadın,+90 (149) 2164334,Şenerberg,Farketmez
-290,Resulcan Karadeniz,81,Erkek,0005 577 84 87,Lake Güzey,Farketmez
-291,Sudi Tevetoğlu,24,Erkek,+90(968)845-7831x745,Eraslanberg,Sabah
-292,Abdülkerim Yılmaz,34,Erkek,+90(254)780-7740x6493,New Çakırcaborough,Öğleden Sonra
-293,Seha Şafak,80,Erkek,326 6 341,Şenerbury,Sabah
-294,Lüfen Şensoy Korutürk,48,Kadın,+90(463)122-4179x7497,West Akver,Farketmez
-295,Aytöz Duran,57,Kadın,+90(214)4270312,South Merdimouth,Farketmez
-296,Çev. Teybet Nura Ertaş Sezer,70,Kadın,+90(512)0461872,Port Onat,Sabah
-297,Av. Akyıldız Döner Öcalan Demirel,32,Kadın,06730371837,Tarhanport,Öğleden Sonra
-298,Uz. Aylil Zülfüye Fırat,37,Kadın,+90 (474) 3503136,Akdoraburgh,Öğleden Sonra
-299,Sittik Demir,83,Erkek,300 9 792,Cebesoybury,Farketmez
-300,Omaca Çorlu,71,Erkek,(005)281 2735,Alışıkborough,Öğleden Sonra
-301,Uçbeyi Kısakürek,49,Erkek,(240)778 4873,New Vaysal,Öğleden Sonra
-302,Doç. Simber Kâzime Bilge,67,Kadın,+90(218)274-4857x0862,New Yurdanurbury,Sabah
-303,Doç. Ballı Zemzem Alemdar,26,Kadın,387 8 294,İlbekmouth,Öğleden Sonra
-304,Aysoy Razı Ülker,61,Erkek,+90 (022) 0317310,Ülkerfort,Farketmez
-305,Aliabbas Arsoy,18,Erkek,09103717058,Alemdarstad,Öğleden Sonra
-306,İlkim Mansız,80,Erkek,0801-413 8113,Akarborough,Sabah
-307,Serda Teber Akça Akçay,79,Erkek,+90(861)957-6122x8685,New Naz,Öğleden Sonra
-308,Okt. Gülağa Satrettin Hayrioğlu,66,Erkek,(665)939 8368,Yeneralmouth,Öğleden Sonra
-309,Öğr. Abdiş Yoruç Türk,42,Erkek,0908-240 4335,Port Yasemenview,Farketmez
-310,Canan Türk,67,Kadın,+90(522)459-3344x196,Lake Bişar,Sabah
-311,Prof. Nurcan Akçay,23,Erkek,+90(919)409-6105x566,Port Mutluhantown,Öğleden Sonra
-312,Alparslan Hançer,66,Erkek,+90(058)925-8320x6799,East Akayport,Öğleden Sonra
-313,Uz. Emine. Nades Çorlu Güçlü,81,Kadın,+90(864)1686227,South Özgür,Sabah
-314,Övün Şöhret Korutürk Fırat,82,Kadın,03146591166,Vedatborough,Farketmez
-315,Okt. Suphi Şensoy,30,Erkek,+90(425)9792703,Lake Çakırca,Öğleden Sonra
-316,Binay Demir,85,Kadın,+90(392)4051477,West Lutfiside,Öğleden Sonra
-317,Gülseren Zöhrehan Fırat İnönü,36,Kadın,0879-206 9804,North Sencar,Öğleden Sonra
-318,Koncagül Ayşeana Ertaş Şensoy,27,Kadın,+90(164)5104636,West Dilhuşside,Öğleden Sonra
-319,Cihandide Demirok Zorlu,61,Erkek,+90(800)384-5762x055,Pembesinport,Farketmez
-320,Ongay Evrimer Sezgin Yorulmaz,28,Erkek,0608-432 5621,Fıratbury,Öğleden Sonra
-321,Ensari Durdu,58,Erkek,0649 578 23 29,Port Evrimer,Farketmez
-322,Uçbeyi Demirel,22,Erkek,+90(262)925-1881x2520,İmamchester,Farketmez
-323,Selmin Korutürk İhsanoğlu,48,Kadın,0231-220 9949,New Nabil,Farketmez
-324,Uzsoy Akatay Ergül Çorlu,47,Erkek,+90(289)752-6772x233,South Akdoraview,Farketmez
-325,Öğr. Gülselin Gülsevil Erdoğan Akçay,73,Kadın,+90(975)736-6096x569,New Durdalimouth,Sabah
-326,Av. Aylil Akgündüz Yüksel,74,Kadın,+90(860)868-0347x6447,South Soykut,Sabah
-327,Uğan Fırat,21,Erkek,0771 812 98 26,Hayrioğlumouth,Sabah
-328,Cebesoy Ertaş,25,Erkek,07145211175,New Ömriyefurt,Öğleden Sonra
-329,Karlukhan Durmuş,65,Erkek,025 9 222,Port Özpetek,Öğleden Sonra
-330,Sabihe Hançer,49,Kadın,0742-123 0940,Soylufort,Farketmez
-331,Tanak Akgündüz,41,Erkek,+90(339)776-7199x038,Nurtaçside,Sabah
-332,Aytöz Güldam Manço Yorulmaz,28,Kadın,(020)994 5101,Akçayburgh,Farketmez
-333,Tanhan Ülker,48,Erkek,+90(279)501-4556x1681,Binayberg,Öğleden Sonra
-334,Kâzime Mümtaze Fırat,47,Kadın,833 9 019,South İslimeport,Öğleden Sonra
-335,Tanbay Akdeniz,76,Erkek,(489)952 9978,Soyluburgh,Öğleden Sonra
-336,Masume Gülgüzel Yılmaz Demir,77,Kadın,+90(713)9660558,North Safura,Öğleden Sonra
-337,Lezize Hürüyet Çetin Erdoğan,27,Kadın,0488-501 5569,Port Hudaventborough,Öğleden Sonra
-338,Av. Hami İhsanoğlu,56,Erkek,+90(702)727-8576x084,Hürüyetside,Farketmez
-339,Dinçkol Durdu,50,Erkek,(512)405 6829,Akçayville,Öğleden Sonra
-340,Yalgın Akdeniz,43,Erkek,(046)173 5743,Hiçsönmezville,Öğleden Sonra
-341,Prof. Aktemür Öcalan,31,Erkek,01780782357,Tunçkılıçberg,Sabah
-342,İlgi Pehlil Tarhan,63,Erkek,0307 681 04 09,West Beseyton,Farketmez
-343,Ramadan Çıdal Ülker,55,Erkek,0094-353 3448,Armahanville,Sabah
-344,Bilgütay Aksu,53,Erkek,0109-881 3858,Salurbayberg,Sabah
-345,Ümmühan Yüksel Aksu,81,Kadın,+90 (495) 8702070,South Bahittinland,Öğleden Sonra
-346,Öğr. Gül Şahdiye Akçay Zengin,63,Kadın,+90(954)538-1792x171,Hançermouth,Sabah
-347,Öğr. Hacile Manço Bilge,50,Kadın,0562-557 7017,West Cevalemouth,Farketmez
-348,Limon Öcalan,30,Kadın,(992)816 1581,Gülçemouth,Farketmez
-349,Yrd. Doç. Rojnu Hayel Mansız Yüksel,57,Kadın,+90(276)153-9669x5832,Lake Özlemshire,Öğleden Sonra
-350,Dr. İsra Tevetoğlu Ertaş,64,Kadın,(817)246 1919,Hayrioğlufort,Farketmez
-351,Burcuhan Bilir,29,Kadın,0902 278 46 99,Akarborough,Öğleden Sonra
-352,Çev. Serda Çetin,71,Erkek,0651-909 8624,West Hekimeton,Sabah
-353,Örfiye Alemdar,34,Kadın,(140)369 6566,Şafakside,Farketmez
-354,Törel Candeniz Güçlü Yaman,85,Erkek,08656242201,East İmgefort,Farketmez
-355,Benol Çorlu,39,Erkek,0679 692 78 68,Kısakürekstad,Öğleden Sonra
-356,Cihandide Masar Tevetoğlu Yılmaz,55,Erkek,+90(384)689-5009x751,Sezerland,Farketmez
-357,Yurttaş Gül,32,Erkek,+90(478)189-1371x8949,West Gülşereftown,Öğleden Sonra
-358,Öğr. Uyanser Akçay Güçlü,36,Kadın,(654)420 9494,Lake Burcuhanshire,Sabah
-359,Serol Yorulmaz,64,Erkek,0904-712 8144,New Selaheddin,Sabah
-360,Erkan Yılmaz,19,Erkek,+90 (929) 2752437,Port Gülmisal,Öğleden Sonra
-361,Naz Çorlu,76,Kadın,0927 663 72 39,Bakiview,Öğleden Sonra
-362,Alkor Börteçin Ertaş,66,Erkek,747 8 366,Eraslanberg,Farketmez
-363,Abdürreşit Arslan,31,Erkek,+90(658)018-5694x544,West Sernurshire,Farketmez
-364,Öğr. Hekime İncifir Öcalan Akar,78,Kadın,+90(525)800-1061x8175,Lake Semender,Sabah
-365,Danış Türk,46,Erkek,+90(910)9391119,South Sevgen,Farketmez
-366,Dilcan Sezer,77,Kadın,0447 174 65 42,West Bayzettinfurt,Farketmez
-367,Güçlüer Yorulmaz,70,Erkek,0427-173 9627,East Hadreychester,Sabah
-368,Şilan Deha Çamurcuoğlu Dumanlı,23,Kadın,0101-194 7072,North Sonnurfurt,Sabah
-369,Binışık Sezer,81,Erkek,(690)877 6618,North Ökkaş,Sabah
-370,Dr. Özlem Duran İhsanoğlu,48,Kadın,(546)015 8517,Sehelborough,Farketmez
-371,Çevregül Türk,67,Kadın,346 1 571,Korutürkborough,Öğleden Sonra
-372,Aksay Akar,71,Erkek,+90(937)6184787,North Ummanton,Farketmez
-373,Prof. Aylil Rayla Demir,71,Kadın,08782931027,South Nursedaton,Farketmez
-374,Elvan Alaz Akçay Şener,80,Kadın,+90(417)9291117,North Kâmil,Farketmez
-375,Haluk Sezgin,53,Erkek,519 8 253,New Heyvetullahmouth,Sabah
-376,Baykan Eskinalp Manço,45,Erkek,258 2 739,East Demiryürekfurt,Öğleden Sonra
-377,Aclan Akgündüz,48,Erkek,+90(100)219-4672x324,Sevenbury,Öğleden Sonra
-378,Şerman Sezer,65,Kadın,+90(927)9145608,East Elöve,Farketmez
-379,Tatu Işıkay Bilge,25,Erkek,+90(837)340-3127x7220,Lake Yurdanurport,Öğleden Sonra
-380,Mertel Ergener Şama Mansız,42,Erkek,+90(010)822-0781x137,Şafiiborough,Sabah
-381,Öğr. Özakan Demir,29,Erkek,(313)636 3179,Yorulmazchester,Farketmez
-382,Güngören İhsanoğlu,20,Kadın,+90(265)273-5435x209,West Esentürkville,Sabah
-383,Öğr. Lutfi Canal İnönü,49,Erkek,(349)292 9831,Akdenizhaven,Sabah
-384,Av. Güngören Zengin Güçlü,26,Kadın,+90(406)335-6939x290,Türkton,Farketmez
-385,Doç. Tuğçe Türk Şafak,45,Kadın,+90(671)773-1806x3254,Lake Cemalettin,Sabah
-386,Niyazi Ülker,36,Erkek,0279-907 7262,Permunmouth,Farketmez
-387,Belkize Kısakürek,53,Kadın,(804)649 8931,Şirivanton,Sabah
-388,Bayan Dilcan Nurtaç Arsoy,50,Kadın,+90(905)528-1832x538,Lake Cemiyleshire,Sabah
-389,Hadrey Mujde Ergül Akçay,21,Kadın,0864-015 5778,South Özbilgeside,Sabah
-390,Serma Mansız Arsoy,63,Kadın,+90 (371) 1624112,Ebaberg,Sabah
-391,Uz. Değmeer Ramadan Akça,20,Erkek,+90(468)2756704,North Alaeddin,Sabah
-392,İyiyürek Rahmet Şensoy Şama,24,Erkek,955 7 988,Ertaşport,Sabah
-393,Özger Hançer,85,Erkek,0437 540 25 47,New Gündüzalp,Sabah
-394,Gülbeyan Akçay Karadeniz,78,Kadın,0231 059 27 45,East Kezban,Öğleden Sonra
-395,Tümkurt Hayrioğlu,83,Erkek,(257)828 4106,Öcalanberg,Farketmez
-396,Okt. Ferahdiba Yılmaz Korutürk,75,Kadın,+90(854)749-2975x1702,West Aliabbasfurt,Farketmez
-397,Semat Nesfe Çorlu Hayrioğlu,23,Kadın,+90(939)8343018,Tarhanland,Farketmez
-398,Dağistan Soylu,76,Erkek,(998)056 2656,Akalanport,Farketmez
-399,Okt. Meveddet Semat Bilge,25,Kadın,+90(137)674-2662x9912,West Büşranur,Öğleden Sonra
-400,Dr. Suat İnönü,72,Erkek,106 4 628,Demirelshire,Farketmez
-401,Gülnaziye Akçay,80,Kadın,487 0 494,Durmuşmouth,Farketmez
-402,Akbaş Özinal Yılmaz Manço,27,Erkek,0471-462 7301,Elifnurland,Sabah
-403,Yrd. Doç. Noman Durdu,36,Erkek,471 5 890,Günsershire,Sabah
-404,Eşim Hayrioğlu,53,Kadın,+90(252)045-6504x481,Port Pürçek,Farketmez
-405,Çoğay Sakarya,66,Erkek,0855 445 18 95,North Eskinalp,Farketmez
-406,Karaca Öcalan,76,Erkek,+90(652)132-8338x988,South Basriyeland,Farketmez
-407,İlalmış Behrem İhsanoğlu,30,Erkek,+90(754)5279852,Alpsüville,Farketmez
-408,Elgin Esna Sezer Bilgin,45,Kadın,0232-161 1076,East Doğanşahton,Öğleden Sonra
-409,Nayil Demir,47,Erkek,0014-011 9393,Lake Yadigar,Öğleden Sonra
-410,Aybora Manço,76,Erkek,0955-289 3891,Port Melûltown,Öğleden Sonra
-411,Yağın Dalkılıç Arslan Aksu,30,Erkek,+90(013)875-9271x2566,New Möhsim,Öğleden Sonra
-412,Barak İnönü,58,Erkek,(171)827 5480,West Emalville,Farketmez
-413,Fehim Ertaş,65,Erkek,0738-646 3175,North Tanyu,Sabah
-414,Dr. Aşir Kopan Dumanlı,26,Erkek,+90(112)669-1215x3539,Demirbury,Sabah
-415,Doç. Ticen Laze İnönü Demirel,29,Kadın,0657-967 8427,North Ongayfort,Öğleden Sonra
-416,Öğr. Enfes Yıldırım Sakarya,65,Kadın,+90(170)2695249,Port Birgithaven,Sabah
-417,Prof. Sidar Akar Arslan,60,Kadın,+90(784)858-8006x167,Çağamouth,Farketmez
-418,Bayan Atiyye Akçay Durmuş,70,Kadın,0276-246 7197,Güçlüside,Öğleden Sonra
-419,Orgün Yorulmaz,24,Erkek,479 6 954,Bayruhantown,Öğleden Sonra
-420,Başok Karadeniz,63,Erkek,(590)561 6556,Barakbury,Sabah
-421,Hasret Mihrab Zengin Çorlu,37,Kadın,+90 (415) 2085076,Aslantown,Farketmez
-422,Yrd. Doç. Ahat Güleğen Kısakürek,46,Erkek,591 7 135,Zorlumouth,Sabah
-423,Tanyolaç Hançer,65,Erkek,(637)183 4404,Sezginbury,Sabah
-424,Yaşattin Şavki Zengin,46,Erkek,+90 (954) 1987635,Lake Tahirhaven,Öğleden Sonra
-425,Saygın Ülker Duran,52,Kadın,(366)498 7820,New Esna,Sabah
-426,Silanur Kezban İhsanoğlu Şener,52,Kadın,+90(969)083-5723x2466,Başokborough,Farketmez
-427,Ertuncay Alemdar,61,Erkek,0249-363 1230,Port Taygan,Öğleden Sonra
-428,Öğr. Örfiye Şafak Şafak,41,Kadın,+90(324)2044820,Çetintown,Sabah
-429,Atatöre Hayrioğlu,26,Erkek,0165-162 3198,New Solmashire,Sabah
-430,Temime Akgündüz Çorlu,29,Kadın,09155963632,East Mehmedview,Farketmez
-431,Öğr. Hürüyet Bilge Zengin,66,Kadın,+90(785)1586734,West Canan,Öğleden Sonra
-432,Av. Gökçebalan Yıldırım,61,Erkek,+90(034)8645183,Kısakürektown,Sabah
-433,Erik Hançer,57,Erkek,+90 (343) 2756041,Güçlüchester,Farketmez
-434,Doç. Maksur Akgündüz,28,Erkek,+90 (248) 1569857,Port Ağmurburgh,Sabah
-435,Prof. Erem Yılmaz Gülen,38,Kadın,04591123829,Çetinmouth,Farketmez
-436,Öğr. Emiş Eraslan Akçay,28,Kadın,(431)652 6693,North Jaruthipbury,Öğleden Sonra
-437,Müslum Demirok Eraslan,72,Erkek,0069 694 21 52,North İhsanhaven,Öğleden Sonra
-438,Önel Çamurcuoğlu,71,Erkek,+90(713)334-4762x639,Port Selâtin,Öğleden Sonra
-439,Rıfkıye Gülay Seven Çetin,83,Kadın,0044 397 35 97,North Bidayetberg,Sabah
-440,Doç. Korkmazalp Tarhan,73,Erkek,06694118005,South Yamin,Sabah
-441,Abdulsemet Eraslan,80,Erkek,+90(964)652-8092x4287,Beyhatunberg,Farketmez
-442,Güleğen Yargı Fırat,23,Erkek,241 5 027,Yertanchester,Sabah
-443,Ersel Mansız,25,Erkek,0856-257 2870,East Baki,Sabah
-444,Gülbiye Aybet Güçlü Eraslan,56,Kadın,0761 707 58 77,Demirberg,Sabah
-445,Nebiha Büşranur Bilir,50,Kadın,0228-499 3908,South Birsen,Öğleden Sonra
-446,Öge Oliver Tarhan Sakarya,33,Erkek,(041)659 1520,South Öncelfort,Sabah
-447,Dr. Eryıldız Suphi Ülker,73,Erkek,+90(509)7592304,Baliland,Sabah
-448,Dr. Piran Hüsnühâl Akçay Yüksel,66,Kadın,103 2 664,North Sücaettin,Farketmez
-449,Prof. Satıa Korutürk Sezgin,82,Kadın,0925-158 3776,Aslanshire,Farketmez
-450,Aybora İnönü,27,Erkek,592 6 610,Belkizebury,Öğleden Sonra
-451,Teknaz Fırat,73,Kadın,+90(147)617-4224x3864,New Birgitton,Sabah
-452,Oymak Mazlum Seven,27,Erkek,+90 (794) 5491801,Akçayburgh,Öğleden Sonra
-453,Alanalp Çorlu,69,Erkek,459 7 794,Karakucakborough,Farketmez
-454,Aslanhan Korutürk,55,Erkek,0168-006 1027,Sezerfurt,Sabah
-455,Çev. Tatu Üstün Mansız,20,Erkek,(641)220 3103,East Dehaberg,Öğleden Sonra
-456,Seblâ Zemzem Akar Çorlu,76,Kadın,0727-601 2277,Yıldırımmouth,Farketmez
-457,Denkel Fuzuli Durdu Karadeniz,29,Erkek,050 1 667,Arufort,Öğleden Sonra
-458,Öğr. Uğur İslime Gül Mansız,49,Kadın,+90(308)069-5814x671,Mansızstad,Öğleden Sonra
-459,Doç. Merzuk Afer Aksu,85,Erkek,0375-738 3959,Yamanport,Sabah
-460,Kızıltunç Karadeniz,57,Erkek,(729)341 7223,New Elamiye,Farketmez
-461,Özkutlu Kızıl Akça,46,Erkek,+90(433)800-5452x280,West Adviyeville,Öğleden Sonra
-462,Duyguhan Özay Bilgin Soylu,27,Kadın,0550-842 8910,Sezginmouth,Farketmez
-463,Deha Şerman Mansız,85,Kadın,+90 (808) 1213524,İnönühaven,Farketmez
-464,Doç. Cedide Manço Şensoy,62,Kadın,(521)376 0375,Fedenburgh,Öğleden Sonra
-465,Kefser Nurbanu Demirel,48,Kadın,532 8 632,Sevenchester,Sabah
-466,Av. Vecide Çetin Tarhan,50,Kadın,(072)081 1556,South Bayruhan,Sabah
-467,Prof. Aycagül Fatinur Akçay Durdu,37,Kadın,+90(846)6845504,Lake Ünlen,Farketmez
-468,Dr. Gülsiye Akgündüz Duran,40,Kadın,+90(563)410-8562x884,North Fitnat,Farketmez
-469,Ramadan Şama,77,Erkek,0008 943 46 81,Port Âdemview,Farketmez
-470,Dr. Alcan İnönü,59,Erkek,+90 (749) 0753998,West Süha,Farketmez
-471,Türabi Çetin,37,Erkek,0683 158 93 57,East Özlemchester,Öğleden Sonra
-472,Dr. Büreyre Balca Şafak Akgündüz,78,Kadın,0737 158 69 88,Bilgeview,Öğleden Sonra
-473,Dr. Mansurali Meşhur Sezer,53,Erkek,+90(622)827-7288x137,Türkburgh,Farketmez
-474,Dr. Şazime Rehime Demir,63,Kadın,+90 (594) 0821545,Soykutfort,Farketmez
-475,Evde Manço,57,Kadın,044 3 270,New Veisland,Öğleden Sonra
-476,Ledün Güçlü,22,Erkek,0975-679 2287,Ülkermouth,Sabah
-477,Yurdanur Hayrioğlu,54,Erkek,+90 (996) 6365807,Sebigülland,Sabah
-478,Aral Durdu,82,Kadın,0818-139 8909,Port Canfeza,Öğleden Sonra
-479,Baykan Ülker,23,Erkek,+90(204)339-7189x5690,Bilgetown,Öğleden Sonra
-480,Öğr. Gülay Ruhide Yıldırım,59,Kadın,+90(564)111-8242x2412,Ğanimburgh,Farketmez
-481,Tanyolaç Hayrioğlu,82,Erkek,0004 615 26 54,Akçaville,Sabah
-482,Gülselin Yüksel,75,Kadın,07886140578,Erdoğanfort,Sabah
-483,Köktaş Şener,28,Erkek,00489138249,Dumanlıland,Farketmez
-484,Esna Nurda Duran Aksu,23,Kadın,08687007942,North Deryanurview,Sabah
-485,Şahat Tarhan,74,Erkek,539 8 402,West Cebesoyfurt,Farketmez
-486,Esengün Çisem Aslan,64,Kadın,398 5 547,Okbaymouth,Öğleden Sonra
-487,Öğr. Mülâyim Tevetoğlu,67,Erkek,(020)970 0268,İnönüfurt,Öğleden Sonra
-488,Özerdinç Toy Şensoy,24,Erkek,+90 (807) 1569562,North Behizastad,Farketmez
-489,Monis Abdülhadi Bilgin Korutürk,26,Erkek,+90(453)1943375,West Elifnurborough,Öğleden Sonra
-490,Gülinaz Alemdar,67,Kadın,149 8 728,Lake Kâzime,Öğleden Sonra
-491,Annak Zengin,37,Erkek,0124 938 43 08,Tülinside,Öğleden Sonra
-492,Bayan Salimet Şensoy Tarhan,36,Kadın,+90(566)4187758,Lake Muhyettinton,Öğleden Sonra
-493,Mahir Duran,68,Erkek,+90(506)351-9036x133,West Taylak,Sabah
-494,Canseven Arıpınar Güçlü,57,Kadın,095 4 317,West Baki,Farketmez
-495,Arş. Gör. Özlü Yüksel,60,Erkek,+90 (997) 1791100,Hayrioğluland,Sabah
-496,Balca Çamurcuoğlu,72,Kadın,+90(049)611-0804x661,Bilgintown,Farketmez
-497,Öğr. Nabil Özokçu Şafak,20,Erkek,+90 (507) 8593110,New Kentershire,Öğleden Sonra
-498,Tevs Zorlu,41,Erkek,0567-972 3200,West Mihriye,Sabah
-499,Oğurata Şensoy,80,Erkek,(498)227 4954,Aclanhaven,Sabah
-500,Açılay Yüksel,35,Kadın,+90(806)533-3153x7795,Nureyport,Sabah
+﻿hasta_id,yas,cinsiyet,sehir,tercih_zaman
+H00001,45,E,Isparta,Sabah
+H00002,44,K,Bolu,Farketmez
+H00003,46,E,Amasya,Sabah
+H00004,26,K,Giresun,Sabah
+H00005,43,K,Karaman,Öğleden Sonra
+H00006,47,K,Sivas,Farketmez
+H00007,41,K,Samsun,Öğleden Sonra
+H00008,81,E,Denizli,Sabah
+H00009,62,K,Muş,Sabah
+H00010,43,E,Manisa,Farketmez
+H00011,47,E,Bayburt,Sabah
+H00012,52,E,Bilecik,Farketmez
+H00013,41,E,Bartın,Sabah
+H00014,70,K,Ankara,Farketmez
+H00015,49,K,Hakkari,Sabah
+H00016,61,E,Kars,Öğleden Sonra
+H00017,36,E,Kahramanmaraş,Sabah
+H00018,35,E,Balıkesir,Farketmez
+H00019,33,K,Diyarbakır,Öğleden Sonra
+H00020,31,E,İzmir,Farketmez
+H00021,42,E,Artvin,Sabah
+H00022,36,K,Kocaeli,Öğleden Sonra
+H00023,46,E,Giresun,Farketmez
+H00024,59,E,Niğde,Farketmez
+H00025,34,K,Batman,Farketmez
+H00026,50,E,Ardahan,Öğleden Sonra
+H00027,61,K,Çankırı,Farketmez
+H00028,37,E,Bingöl,Sabah
+H00029,53,K,Samsun,Farketmez
+H00030,39,K,Nevşehir,Öğleden Sonra
+H00031,31,E,Kırıkkale,Sabah
+H00032,36,K,Bayburt,Öğleden Sonra
+H00033,49,E,Siirt,Sabah
+H00034,32,E,Adana,Farketmez
+H00035,56,K,Van,Sabah
+H00036,38,E,Van,Farketmez
+H00037,52,K,Karaman,Farketmez
+H00038,63,K,Yalova,Öğleden Sonra
+H00039,39,E,Kırşehir,Sabah
+H00040,48,K,Hatay,Farketmez
+H00041,54,E,Aydın,Farketmez
+H00042,45,K,Çanakkale,Farketmez
+H00043,26,E,Aksaray,Farketmez
+H00044,50,E,Giresun,Farketmez
+H00045,48,E,Ordu,Farketmez
+H00046,21,E,Sinop,Farketmez
+H00047,35,K,Malatya,Sabah
+H00048,51,K,Iğdır,Sabah
+H00049,74,K,Hakkari,Sabah
+H00050,48,K,Kütahya,Sabah
+H00051,33,E,Giresun,Farketmez
+H00052,46,K,Bartın,Farketmez
+H00053,18,E,Erzurum,Sabah
+H00054,52,K,Siirt,Öğleden Sonra
+H00055,30,K,Bitlis,Sabah
+H00056,56,E,Malatya,Sabah
+H00057,47,E,Çankırı,Öğleden Sonra
+H00058,58,K,Kars,Öğleden Sonra
+H00059,47,E,Kırıkkale,Sabah
+H00060,86,K,Karaman,Sabah
+H00061,85,K,Edirne,Öğleden Sonra
+H00062,39,E,Tunceli,Sabah
+H00063,71,K,Muş,Sabah
+H00064,19,E,İstanbul,Öğleden Sonra
+H00065,41,E,Denizli,Sabah
+H00066,73,E,Giresun,Sabah
+H00067,28,E,Artvin,Sabah
+H00068,37,E,Van,Farketmez
+H00069,71,K,Erzincan,Sabah
+H00070,83,K,Hatay,Öğleden Sonra
+H00071,73,K,Ardahan,Farketmez
+H00072,71,K,Osmaniye,Sabah
+H00073,27,E,İstanbul,Sabah
+H00074,58,E,Hatay,Öğleden Sonra
+H00075,27,E,Tekirdağ,Öğleden Sonra
+H00076,62,K,Adıyaman,Öğleden Sonra
+H00077,31,K,Balıkesir,Farketmez
+H00078,32,K,Van,Öğleden Sonra
+H00079,58,K,Isparta,Öğleden Sonra
+H00080,59,E,Diyarbakır,Öğleden Sonra
+H00081,60,K,Kırıkkale,Öğleden Sonra
+H00082,24,K,Çankırı,Öğleden Sonra
+H00083,53,K,İzmir,Öğleden Sonra
+H00084,52,K,Malatya,Sabah
+H00085,34,E,Mersin,Sabah
+H00086,18,K,Samsun,Öğleden Sonra
+H00087,62,K,İstanbul,Sabah
+H00088,51,E,Kırıkkale,Farketmez
+H00089,45,K,Denizli,Farketmez
+H00090,48,K,Muğla,Farketmez
+H00091,30,K,Kırşehir,Öğleden Sonra
+H00092,41,K,Kahramanmaraş,Sabah
+H00093,37,E,Batman,Öğleden Sonra
+H00094,24,K,Hatay,Sabah
+H00095,78,E,Ağrı,Sabah
+H00096,42,E,Rize,Farketmez
+H00097,67,E,Diyarbakır,Farketmez
+H00098,24,K,Muş,Sabah
+H00099,55,E,Manisa,Öğleden Sonra
+H00100,38,K,Gümüşhane,Sabah
+H00101,38,E,Aydın,Öğleden Sonra
+H00102,33,E,Yozgat,Öğleden Sonra
+H00103,33,E,Ağrı,Sabah
+H00104,18,E,Elazığ,Farketmez
+H00105,60,K,Yalova,Öğleden Sonra
+H00106,44,E,Kocaeli,Öğleden Sonra
+H00107,31,E,Bartın,Sabah
+H00108,34,E,Ankara,Farketmez
+H00109,28,K,Mardin,Öğleden Sonra
+H00110,55,K,Kütahya,Farketmez
+H00111,34,E,Van,Öğleden Sonra
+H00112,77,E,Konya,Öğleden Sonra
+H00113,40,K,Sakarya,Farketmez
+H00114,27,E,Elazığ,Farketmez
+H00115,31,K,Kırklareli,Öğleden Sonra
+H00116,40,K,Siirt,Farketmez
+H00117,35,E,Sinop,Farketmez
+H00118,38,K,Yozgat,Öğleden Sonra
+H00119,59,K,Bilecik,Öğleden Sonra
+H00120,18,E,Bingöl,Sabah
+H00121,41,K,Çorum,Sabah
+H00122,36,K,Isparta,Öğleden Sonra
+H00123,25,E,Sakarya,Farketmez
+H00124,28,K,Nevşehir,Öğleden Sonra
+H00125,39,K,Bolu,Öğleden Sonra
+H00126,53,K,Elazığ,Farketmez
+H00127,42,K,Bursa,Öğleden Sonra
+H00128,46,K,Tokat,Farketmez
+H00129,26,E,Sinop,Farketmez
+H00130,43,E,Kırıkkale,Öğleden Sonra
+H00131,69,E,Sivas,Öğleden Sonra
+H00132,30,K,Kars,Farketmez
+H00133,34,E,Balıkesir,Farketmez
+H00134,48,E,Hatay,Öğleden Sonra
+H00135,29,K,Çankırı,Sabah
+H00136,78,K,Nevşehir,Farketmez
+H00137,54,E,Rize,Öğleden Sonra
+H00138,57,E,Sakarya,Sabah
+H00139,52,K,Bartın,Öğleden Sonra
+H00140,64,E,Adana,Öğleden Sonra
+H00141,42,E,Bayburt,Farketmez
+H00142,63,K,Şanlıurfa,Sabah
+H00143,44,E,Malatya,Farketmez
+H00144,66,E,Edirne,Öğleden Sonra
+H00145,89,K,Niğde,Farketmez
+H00146,24,K,Bilecik,Farketmez
+H00147,18,K,Antalya,Öğleden Sonra
+H00148,62,E,Konya,Sabah
+H00149,32,E,Kars,Öğleden Sonra
+H00150,51,E,Bilecik,Öğleden Sonra
+H00151,68,E,Gümüşhane,Farketmez
+H00152,50,K,Ankara,Sabah
+H00153,58,K,Osmaniye,Sabah
+H00154,43,K,Çanakkale,Öğleden Sonra
+H00155,36,K,Tokat,Farketmez
+H00156,28,E,Muğla,Sabah
+H00157,18,K,Diyarbakır,Öğleden Sonra
+H00158,20,K,Ardahan,Sabah
+H00159,67,E,Niğde,Farketmez
+H00160,37,K,Balıkesir,Farketmez
+H00161,38,K,Kırklareli,Farketmez
+H00162,25,K,Şırnak,Sabah
+H00163,37,E,Aydın,Farketmez
+H00164,62,E,Adıyaman,Öğleden Sonra
+H00165,51,E,Tekirdağ,Farketmez
+H00166,40,K,Siirt,Sabah
+H00167,43,E,Kilis,Farketmez
+H00168,18,E,Tokat,Öğleden Sonra
+H00169,57,E,Isparta,Sabah
+H00170,27,E,Sivas,Sabah
+H00171,47,E,Malatya,Sabah
+H00172,25,E,Konya,Sabah
+H00173,31,E,Malatya,Öğleden Sonra
+H00174,48,E,Batman,Sabah
+H00175,36,K,Rize,Öğleden Sonra
+H00176,46,K,Trabzon,Farketmez
+H00177,43,K,Bingöl,Öğleden Sonra
+H00178,29,K,Ordu,Farketmez
+H00179,48,E,Trabzon,Farketmez
+H00180,72,E,Samsun,Farketmez
+H00181,32,E,İzmir,Öğleden Sonra
+H00182,42,E,Hakkari,Sabah
+H00183,44,K,Erzurum,Sabah
+H00184,32,E,Kars,Farketmez
+H00185,23,E,Bitlis,Sabah
+H00186,32,E,Hakkari,Öğleden Sonra
+H00187,48,K,Kars,Sabah
+H00188,50,K,Kırıkkale,Öğleden Sonra
+H00189,44,E,Bolu,Sabah
+H00190,39,E,Trabzon,Öğleden Sonra
+H00191,37,K,Mersin,Öğleden Sonra
+H00192,51,K,Aydın,Öğleden Sonra
+H00193,25,K,Denizli,Sabah
+H00194,48,E,Bilecik,Sabah
+H00195,68,K,Zonguldak,Öğleden Sonra
+H00196,67,E,Sinop,Öğleden Sonra
+H00197,80,E,Şırnak,Farketmez
+H00198,18,K,Kilis,Farketmez
+H00199,70,K,İstanbul,Farketmez
+H00200,64,K,Diyarbakır,Sabah
+H00201,50,K,Rize,Öğleden Sonra
+H00202,53,E,Kayseri,Sabah
+H00203,50,E,Balıkesir,Farketmez
+H00204,73,K,İstanbul,Farketmez
+H00205,21,K,Samsun,Sabah
+H00206,31,K,Denizli,Öğleden Sonra
+H00207,50,K,Kırşehir,Farketmez
+H00208,41,E,Sinop,Sabah
+H00209,33,E,İzmir,Farketmez
+H00210,50,E,Sinop,Sabah
+H00211,18,E,Karabük,Öğleden Sonra
+H00212,26,K,Bingöl,Sabah
+H00213,78,K,İzmir,Farketmez
+H00214,39,K,Elazığ,Öğleden Sonra
+H00215,29,E,Erzincan,Farketmez
+H00216,45,E,Şanlıurfa,Sabah
+H00217,30,E,Bolu,Sabah
+H00218,50,E,Rize,Farketmez
+H00219,22,E,Kırıkkale,Sabah
+H00220,48,E,Bingöl,Öğleden Sonra
+H00221,47,E,Yozgat,Sabah
+H00222,55,E,Rize,Sabah
+H00223,53,E,Düzce,Öğleden Sonra
+H00224,62,K,Gaziantep,Öğleden Sonra
+H00225,18,E,Şanlıurfa,Sabah
+H00226,35,K,Düzce,Farketmez
+H00227,55,E,Kırıkkale,Sabah
+H00228,22,E,Bingöl,Sabah
+H00229,85,E,Bursa,Farketmez
+H00230,45,K,Uşak,Farketmez
+H00231,40,E,Tunceli,Öğleden Sonra
+H00232,73,K,Tekirdağ,Farketmez
+H00233,54,K,Aydın,Öğleden Sonra
+H00234,56,E,Malatya,Farketmez
+H00235,47,E,Iğdır,Farketmez
+H00236,48,E,Denizli,Öğleden Sonra
+H00237,32,E,Tekirdağ,Öğleden Sonra
+H00238,43,K,Hatay,Farketmez
+H00239,22,E,Ankara,Öğleden Sonra
+H00240,69,E,Muş,Öğleden Sonra
+H00241,77,K,Uşak,Sabah
+H00242,45,K,Van,Farketmez
+H00243,43,E,Bitlis,Farketmez
+H00244,54,E,Adıyaman,Farketmez
+H00245,68,K,Balıkesir,Öğleden Sonra
+H00246,74,E,Malatya,Farketmez
+H00247,38,E,Bayburt,Öğleden Sonra
+H00248,24,E,Düzce,Farketmez
+H00249,62,K,Osmaniye,Sabah
+H00250,34,K,Düzce,Farketmez
+H00251,90,K,Siirt,Sabah
+H00252,19,K,Sinop,Sabah
+H00253,34,K,Konya,Sabah
+H00254,18,E,Kahramanmaraş,Öğleden Sonra
+H00255,35,E,Şırnak,Farketmez
+H00256,52,K,Edirne,Sabah
+H00257,77,K,Uşak,Farketmez
+H00258,63,K,Hakkari,Öğleden Sonra
+H00259,35,K,Tokat,Öğleden Sonra
+H00260,33,K,Balıkesir,Öğleden Sonra
+H00261,90,E,Samsun,Farketmez
+H00262,30,E,Tekirdağ,Öğleden Sonra
+H00263,52,E,Bolu,Sabah
+H00264,63,E,Bartın,Öğleden Sonra
+H00265,18,E,Afyonkarahisar,Farketmez
+H00266,23,E,Kars,Sabah
+H00267,23,K,Karabük,Farketmez
+H00268,37,E,Kastamonu,Sabah
+H00269,35,K,Osmaniye,Öğleden Sonra
+H00270,37,K,Düzce,Sabah
+H00271,67,E,Sinop,Sabah
+H00272,33,E,Çanakkale,Sabah
+H00273,60,E,Elazığ,Sabah
+H00274,39,K,Karaman,Öğleden Sonra
+H00275,18,K,Mersin,Öğleden Sonra
+H00276,40,E,Malatya,Sabah
+H00277,40,K,Niğde,Farketmez
+H00278,48,E,Bingöl,Öğleden Sonra
+H00279,68,E,Muğla,Farketmez
+H00280,49,E,Ardahan,Öğleden Sonra
+H00281,65,K,Hakkari,Öğleden Sonra
+H00282,18,K,Osmaniye,Farketmez
+H00283,36,K,Tokat,Farketmez
+H00284,68,E,Rize,Sabah
+H00285,73,E,Uşak,Sabah
+H00286,79,K,Hatay,Farketmez
+H00287,59,E,Iğdır,Farketmez
+H00288,61,K,Sakarya,Farketmez
+H00289,63,E,Kars,Sabah
+H00290,58,E,Giresun,Öğleden Sonra
+H00291,35,E,Bitlis,Farketmez
+H00292,51,E,Karaman,Farketmez
+H00293,36,K,Bursa,Öğleden Sonra
+H00294,60,K,Giresun,Farketmez
+H00295,18,K,Kütahya,Sabah
+H00296,18,K,Şırnak,Sabah
+H00297,73,K,Iğdır,Sabah
+H00298,59,K,Kütahya,Sabah
+H00299,53,E,Çorum,Sabah
+H00300,25,E,Elazığ,Sabah
+H00301,45,K,Kahramanmaraş,Sabah
+H00302,44,E,Afyonkarahisar,Sabah
+H00303,46,E,Aksaray,Sabah
+H00304,56,K,Trabzon,Öğleden Sonra
+H00305,51,K,Sivas,Farketmez
+H00306,27,K,Kilis,Sabah
+H00307,42,E,Tekirdağ,Farketmez
+H00308,18,K,Artvin,Öğleden Sonra
+H00309,57,K,Şanlıurfa,Farketmez
+H00310,32,E,Balıkesir,Sabah
+H00311,43,K,Kars,Farketmez
+H00312,56,E,Muş,Farketmez
+H00313,29,E,Bitlis,Farketmez
+H00314,43,K,Kırıkkale,Farketmez
+H00315,59,K,Rize,Öğleden Sonra
+H00316,34,E,Ordu,Öğleden Sonra
+H00317,45,E,Mersin,Öğleden Sonra
+H00318,32,K,Trabzon,Sabah
+H00319,53,E,Bitlis,Farketmez
+H00320,51,E,Çanakkale,Farketmez
+H00321,87,E,Bursa,Öğleden Sonra
+H00322,63,E,Samsun,Farketmez
+H00323,60,E,Kahramanmaraş,Sabah
+H00324,51,K,Denizli,Farketmez
+H00325,18,E,Batman,Öğleden Sonra
+H00326,51,K,Kars,Farketmez
+H00327,50,K,Karabük,Farketmez
+H00328,65,E,Ağrı,Sabah
+H00329,43,E,Manisa,Sabah
+H00330,76,K,Çorum,Farketmez
+H00331,43,K,Bingöl,Farketmez
+H00332,42,K,Muş,Öğleden Sonra
+H00333,37,E,Konya,Farketmez
+H00334,50,K,Antalya,Sabah
+H00335,60,K,İzmir,Öğleden Sonra
+H00336,67,E,Şanlıurfa,Farketmez
+H00337,34,K,Manisa,Öğleden Sonra
+H00338,52,K,Kastamonu,Farketmez
+H00339,38,E,Ankara,Sabah
+H00340,29,E,Yalova,Sabah
+H00341,61,K,Çankırı,Öğleden Sonra
+H00342,48,E,Konya,Sabah
+H00343,75,K,Çanakkale,Öğleden Sonra
+H00344,48,K,Van,Farketmez
+H00345,62,K,Niğde,Farketmez
+H00346,20,K,Siirt,Sabah
+H00347,40,E,Bartın,Öğleden Sonra
+H00348,49,E,Sakarya,Öğleden Sonra
+H00349,50,E,Edirne,Farketmez
+H00350,49,E,Mardin,Sabah
+H00351,40,E,Iğdır,Öğleden Sonra
+H00352,50,K,Niğde,Öğleden Sonra
+H00353,47,K,Balıkesir,Farketmez
+H00354,35,K,Aksaray,Farketmez
+H00355,57,E,Çorum,Sabah
+H00356,75,K,Çorum,Öğleden Sonra
+H00357,55,K,Elazığ,Farketmez
+H00358,69,E,Tokat,Farketmez
+H00359,48,E,Düzce,Öğleden Sonra
+H00360,28,K,Sinop,Sabah
+H00361,23,E,Iğdır,Sabah
+H00362,52,E,Van,Sabah
+H00363,40,K,Muğla,Öğleden Sonra
+H00364,64,K,Bingöl,Farketmez
+H00365,33,K,Sivas,Farketmez
+H00366,38,K,Konya,Farketmez
+H00367,37,K,Sivas,Sabah
+H00368,48,E,Bilecik,Farketmez
+H00369,44,E,Sinop,Farketmez
+H00370,43,K,Mardin,Öğleden Sonra
+H00371,62,E,Yalova,Sabah
+H00372,39,E,Aydın,Öğleden Sonra
+H00373,68,E,Mersin,Farketmez
+H00374,61,K,Kütahya,Sabah
+H00375,39,E,Kırşehir,Farketmez
+H00376,42,E,Çanakkale,Farketmez
+H00377,45,E,Kütahya,Sabah
+H00378,40,K,Samsun,Farketmez
+H00379,37,K,Giresun,Öğleden Sonra
+H00380,59,E,Erzurum,Sabah
+H00381,57,E,Bitlis,Farketmez
+H00382,47,K,Malatya,Farketmez
+H00383,58,K,Erzincan,Farketmez
+H00384,59,K,Sinop,Sabah
+H00385,25,K,Sinop,Farketmez
+H00386,61,E,Sivas,Sabah
+H00387,33,E,Erzurum,Öğleden Sonra
+H00388,44,E,Tokat,Öğleden Sonra
+H00389,51,E,Diyarbakır,Sabah
+H00390,27,K,Mersin,Sabah
+H00391,25,K,Zonguldak,Sabah
+H00392,20,E,Bilecik,Sabah
+H00393,42,K,Siirt,Sabah
+H00394,84,K,Sivas,Öğleden Sonra
+H00395,63,E,Van,Öğleden Sonra
+H00396,40,K,Nevşehir,Sabah
+H00397,44,K,Kütahya,Sabah
+H00398,50,K,Amasya,Öğleden Sonra
+H00399,64,K,Trabzon,Öğleden Sonra
+H00400,37,K,Bilecik,Sabah
+H00401,46,E,Burdur,Öğleden Sonra
+H00402,79,K,Kırklareli,Sabah
+H00403,64,E,Aydın,Sabah
+H00404,52,E,Yalova,Farketmez
+H00405,67,K,Çorum,Öğleden Sonra
+H00406,49,E,Adana,Farketmez
+H00407,34,K,Bilecik,Farketmez
+H00408,65,E,Aydın,Farketmez
+H00409,18,K,Nevşehir,Öğleden Sonra
+H00410,39,K,Nevşehir,Öğleden Sonra
+H00411,47,K,Manisa,Sabah
+H00412,50,K,Ardahan,Farketmez
+H00413,47,E,Karaman,Öğleden Sonra
+H00414,38,K,Tokat,Farketmez
+H00415,36,K,Aydın,Farketmez
+H00416,48,E,Amasya,Öğleden Sonra
+H00417,56,K,Kocaeli,Öğleden Sonra
+H00418,76,E,Karaman,Öğleden Sonra
+H00419,46,K,Kastamonu,Öğleden Sonra
+H00420,75,K,Kütahya,Öğleden Sonra
+H00421,59,E,Sinop,Öğleden Sonra
+H00422,58,E,Erzincan,Öğleden Sonra
+H00423,41,E,Bilecik,Farketmez
+H00424,32,E,Bilecik,Öğleden Sonra
+H00425,22,E,Konya,Sabah
+H00426,28,K,Konya,Farketmez
+H00427,42,E,Edirne,Farketmez
+H00428,65,E,Manisa,Öğleden Sonra
+H00429,80,E,Kilis,Öğleden Sonra
+H00430,56,E,Artvin,Sabah
+H00431,39,K,Ağrı,Sabah
+H00432,32,E,Amasya,Sabah
+H00433,74,E,Mardin,Öğleden Sonra
+H00434,59,K,Karabük,Sabah
+H00435,29,E,Sinop,Sabah
+H00436,18,K,Aksaray,Öğleden Sonra
+H00437,27,K,Burdur,Sabah
+H00438,62,K,Uşak,Farketmez
+H00439,30,E,İstanbul,Farketmez
+H00440,61,E,Giresun,Farketmez
+H00441,39,E,Eskişehir,Sabah
+H00442,84,K,Balıkesir,Öğleden Sonra
+H00443,60,K,Kocaeli,Farketmez
+H00444,71,E,Aydın,Farketmez
+H00445,18,K,Elazığ,Öğleden Sonra
+H00446,38,K,Bursa,Sabah
+H00447,50,E,Ağrı,Öğleden Sonra
+H00448,35,E,Tokat,Farketmez
+H00449,71,K,Kırşehir,Öğleden Sonra
+H00450,73,E,Aksaray,Öğleden Sonra
+H00451,51,K,Çanakkale,Öğleden Sonra
+H00452,18,K,Sivas,Öğleden Sonra
+H00453,40,K,Çanakkale,Öğleden Sonra
+H00454,33,K,Bursa,Farketmez
+H00455,53,E,Gümüşhane,Öğleden Sonra
+H00456,55,E,Bilecik,Öğleden Sonra
+H00457,61,E,Çanakkale,Farketmez
+H00458,87,E,Kilis,Farketmez
+H00459,67,K,Edirne,Farketmez
+H00460,60,E,Şırnak,Sabah
+H00461,49,K,Bartın,Öğleden Sonra
+H00462,43,K,Bartın,Öğleden Sonra
+H00463,44,E,Kırklareli,Öğleden Sonra
+H00464,44,K,Ordu,Öğleden Sonra
+H00465,22,K,Sinop,Öğleden Sonra
+H00466,54,E,Tokat,Sabah
+H00467,42,E,Manisa,Öğleden Sonra
+H00468,55,K,Muğla,Farketmez
+H00469,33,E,Bursa,Öğleden Sonra
+H00470,41,E,Isparta,Sabah
+H00471,59,E,Kilis,Öğleden Sonra
+H00472,55,K,Diyarbakır,Öğleden Sonra
+H00473,72,K,Diyarbakır,Öğleden Sonra
+H00474,36,E,Uşak,Öğleden Sonra
+H00475,40,E,Van,Öğleden Sonra
+H00476,47,K,Giresun,Farketmez
+H00477,44,E,Yalova,Farketmez
+H00478,51,E,Kastamonu,Farketmez
+H00479,55,K,İstanbul,Farketmez
+H00480,47,E,Ordu,Öğleden Sonra
+H00481,52,K,Mardin,Farketmez
+H00482,49,E,Balıkesir,Öğleden Sonra
+H00483,18,E,Osmaniye,Farketmez
+H00484,46,K,Çanakkale,Sabah
+H00485,23,E,Batman,Öğleden Sonra
+H00486,66,K,Eskişehir,Farketmez
+H00487,27,K,Amasya,Sabah
+H00488,46,E,Trabzon,Farketmez
+H00489,25,K,Konya,Farketmez
+H00490,53,E,Diyarbakır,Öğleden Sonra
+H00491,75,E,Iğdır,Öğleden Sonra
+H00492,45,E,Şırnak,Öğleden Sonra
+H00493,44,E,Burdur,Öğleden Sonra
+H00494,47,E,Düzce,Sabah
+H00495,36,K,Antalya,Farketmez
+H00496,39,E,Edirne,Farketmez
+H00497,31,E,Çorum,Farketmez
+H00498,30,K,Amasya,Farketmez
+H00499,55,K,Sinop,Öğleden Sonra
+H00500,44,E,Denizli,Öğleden Sonra
+H00501,41,E,Artvin,Farketmez
+H00502,31,K,Zonguldak,Sabah
+H00503,18,E,Aksaray,Öğleden Sonra
+H00504,25,E,Elazığ,Öğleden Sonra
+H00505,60,E,İstanbul,Farketmez
+H00506,39,E,Erzurum,Sabah
+H00507,44,E,Kastamonu,Farketmez
+H00508,61,K,Şanlıurfa,Öğleden Sonra
+H00509,25,E,Kastamonu,Sabah
+H00510,50,E,Niğde,Öğleden Sonra
+H00511,76,E,Ankara,Öğleden Sonra
+H00512,38,K,Manisa,Öğleden Sonra
+H00513,31,K,Eskişehir,Farketmez
+H00514,24,E,Batman,Farketmez
+H00515,46,K,Isparta,Sabah
+H00516,55,K,Hakkari,Sabah
+H00517,59,E,Bitlis,Farketmez
+H00518,56,K,Adana,Farketmez
+H00519,57,E,Tunceli,Farketmez
+H00520,46,K,Kastamonu,Öğleden Sonra
+H00521,46,K,Bartın,Sabah
+H00522,53,K,Elazığ,Öğleden Sonra
+H00523,55,K,Niğde,Öğleden Sonra
+H00524,40,K,Kayseri,Sabah
+H00525,69,K,Kütahya,Öğleden Sonra
+H00526,48,E,Karaman,Farketmez
+H00527,18,E,İzmir,Sabah
+H00528,49,K,Kütahya,Sabah
+H00529,44,K,Adıyaman,Farketmez
+H00530,23,E,Kayseri,Farketmez
+H00531,42,E,Samsun,Farketmez
+H00532,37,E,Bingöl,Öğleden Sonra
+H00533,42,K,Tunceli,Öğleden Sonra
+H00534,38,K,Adana,Öğleden Sonra
+H00535,33,E,Kütahya,Öğleden Sonra
+H00536,59,K,İstanbul,Farketmez
+H00537,39,K,Tokat,Öğleden Sonra
+H00538,57,K,Ordu,Farketmez
+H00539,18,E,Bursa,Farketmez
+H00540,46,E,Muğla,Farketmez
+H00541,55,E,Denizli,Öğleden Sonra
+H00542,89,E,Sakarya,Farketmez
+H00543,29,K,Isparta,Farketmez
+H00544,41,K,Aksaray,Öğleden Sonra
+H00545,31,K,Artvin,Farketmez
+H00546,44,K,Bartın,Farketmez
+H00547,56,E,Burdur,Farketmez
+H00548,59,K,Ardahan,Öğleden Sonra
+H00549,64,K,Tekirdağ,Sabah
+H00550,58,E,Tekirdağ,Farketmez
+H00551,65,E,Afyonkarahisar,Öğleden Sonra
+H00552,54,E,Adana,Farketmez
+H00553,48,E,Manisa,Farketmez
+H00554,53,K,Karaman,Sabah
+H00555,53,E,Amasya,Öğleden Sonra
+H00556,44,E,Erzincan,Sabah
+H00557,52,E,Muğla,Öğleden Sonra
+H00558,18,E,Muş,Öğleden Sonra
+H00559,85,K,Manisa,Sabah
+H00560,68,K,Bayburt,Öğleden Sonra
+H00561,20,K,Adana,Sabah
+H00562,42,E,Tokat,Farketmez
+H00563,44,E,Hakkari,Sabah
+H00564,29,E,Manisa,Sabah
+H00565,41,K,Amasya,Farketmez
+H00566,87,E,Kilis,Sabah
+H00567,47,K,Sivas,Farketmez
+H00568,53,K,Isparta,Farketmez
+H00569,65,K,Artvin,Sabah
+H00570,52,E,Hakkari,Farketmez
+H00571,27,E,Hatay,Öğleden Sonra
+H00572,37,K,Zonguldak,Sabah
+H00573,35,K,Düzce,Farketmez
+H00574,54,E,Batman,Öğleden Sonra
+H00575,62,E,Aksaray,Öğleden Sonra
+H00576,52,E,Rize,Sabah
+H00577,44,E,Hatay,Sabah
+H00578,57,E,Çorum,Öğleden Sonra
+H00579,66,E,Batman,Farketmez
+H00580,36,K,Nevşehir,Sabah
+H00581,47,K,Sivas,Öğleden Sonra
+H00582,62,K,Bayburt,Farketmez
+H00583,50,E,Karabük,Farketmez
+H00584,42,K,Balıkesir,Sabah
+H00585,55,K,Tunceli,Sabah
+H00586,26,E,Kırklareli,Sabah
+H00587,50,K,Tunceli,Sabah
+H00588,58,K,Niğde,Sabah
+H00589,19,E,Tokat,Farketmez
+H00590,38,E,Kırşehir,Öğleden Sonra
+H00591,25,E,Bitlis,Farketmez
+H00592,74,E,Kocaeli,Sabah
+H00593,35,K,Çorum,Sabah
+H00594,60,E,Kırıkkale,Farketmez
+H00595,31,K,Eskişehir,Öğleden Sonra
+H00596,39,K,Muş,Farketmez
+H00597,57,E,Mersin,Öğleden Sonra
+H00598,30,E,Tekirdağ,Sabah
+H00599,45,K,Karaman,Öğleden Sonra
+H00600,31,K,Karaman,Farketmez
+H00601,67,K,Antalya,Sabah
+H00602,42,E,Çankırı,Farketmez
+H00603,50,K,Giresun,Farketmez
+H00604,73,E,Muğla,Sabah
+H00605,28,E,Şanlıurfa,Sabah
+H00606,30,K,Bayburt,Farketmez
+H00607,44,E,Bayburt,Öğleden Sonra
+H00608,49,K,Van,Farketmez
+H00609,33,K,Bolu,Sabah
+H00610,20,K,Hatay,Sabah
+H00611,38,E,İzmir,Öğleden Sonra
+H00612,38,K,Muğla,Öğleden Sonra
+H00613,35,K,Kırklareli,Farketmez
+H00614,50,K,Amasya,Sabah
+H00615,33,E,Artvin,Farketmez
+H00616,56,K,Edirne,Sabah
+H00617,29,E,Şırnak,Sabah
+H00618,47,K,Hakkari,Sabah
+H00619,68,E,İzmir,Sabah
+H00620,32,K,Kars,Farketmez
+H00621,43,E,Afyonkarahisar,Sabah
+H00622,45,K,Niğde,Sabah
+H00623,40,E,Karaman,Öğleden Sonra
+H00624,68,E,Çankırı,Farketmez
+H00625,44,E,Antalya,Sabah
+H00626,27,E,Hakkari,Sabah
+H00627,31,E,Konya,Sabah
+H00628,72,E,Sivas,Öğleden Sonra
+H00629,50,E,Siirt,Sabah
+H00630,68,E,Bilecik,Farketmez
+H00631,43,K,Bilecik,Öğleden Sonra
+H00632,59,K,Muş,Farketmez
+H00633,49,E,Kocaeli,Öğleden Sonra
+H00634,37,K,Bingöl,Sabah
+H00635,64,E,Bolu,Sabah
+H00636,41,K,Erzincan,Öğleden Sonra
+H00637,26,E,Bolu,Sabah
+H00638,54,K,Kahramanmaraş,Farketmez
+H00639,66,E,Nevşehir,Sabah
+H00640,60,E,Rize,Öğleden Sonra
+H00641,52,K,Bartın,Farketmez
+H00642,20,K,Muş,Sabah
+H00643,56,E,Çorum,Sabah
+H00644,58,K,Siirt,Öğleden Sonra
+H00645,30,K,Mardin,Öğleden Sonra
+H00646,56,K,Düzce,Öğleden Sonra
+H00647,38,K,Çankırı,Öğleden Sonra
+H00648,41,K,Niğde,Öğleden Sonra
+H00649,56,E,Sinop,Öğleden Sonra
+H00650,33,E,Yalova,Sabah
+H00651,40,K,Tunceli,Öğleden Sonra
+H00652,69,K,Niğde,Öğleden Sonra
+H00653,40,E,Bartın,Sabah
+H00654,72,E,Muş,Öğleden Sonra
+H00655,54,K,Şırnak,Sabah
+H00656,31,K,Kırıkkale,Sabah
+H00657,65,K,Sinop,Öğleden Sonra
+H00658,41,K,Rize,Farketmez
+H00659,23,K,Mersin,Farketmez
+H00660,47,K,Samsun,Öğleden Sonra
+H00661,90,E,Ardahan,Öğleden Sonra
+H00662,70,E,Karaman,Sabah
+H00663,51,K,Bolu,Sabah
+H00664,31,E,Edirne,Farketmez
+H00665,30,E,Kütahya,Öğleden Sonra
+H00666,33,K,Adıyaman,Sabah
+H00667,46,K,Sivas,Öğleden Sonra
+H00668,67,E,Tokat,Farketmez
+H00669,30,E,Ağrı,Öğleden Sonra
+H00670,36,K,Kayseri,Öğleden Sonra
+H00671,53,K,Manisa,Öğleden Sonra
+H00672,44,E,Tekirdağ,Sabah
+H00673,31,K,Sinop,Farketmez
+H00674,45,E,Kocaeli,Sabah
+H00675,37,K,Afyonkarahisar,Öğleden Sonra
+H00676,76,K,Edirne,Farketmez
+H00677,47,K,Kütahya,Farketmez
+H00678,58,E,Tokat,Sabah
+H00679,54,K,Siirt,Öğleden Sonra
+H00680,24,K,Kilis,Sabah
+H00681,30,K,Giresun,Sabah
+H00682,53,E,Aydın,Farketmez
+H00683,75,K,Mardin,Öğleden Sonra
+H00684,68,K,Tekirdağ,Sabah
+H00685,44,E,Yalova,Öğleden Sonra
+H00686,81,E,Iğdır,Sabah
+H00687,28,K,Kırklareli,Farketmez
+H00688,74,K,Çankırı,Öğleden Sonra
+H00689,58,K,Muğla,Farketmez
+H00690,57,K,Yozgat,Öğleden Sonra
+H00691,39,E,Samsun,Sabah
+H00692,52,E,Bayburt,Farketmez
+H00693,81,K,Batman,Sabah
+H00694,28,E,Kastamonu,Sabah
+H00695,60,K,Kahramanmaraş,Sabah
+H00696,77,E,Çankırı,Sabah
+H00697,64,E,Rize,Farketmez
+H00698,18,E,Sakarya,Farketmez
+H00699,58,K,Şırnak,Sabah
+H00700,30,K,Kayseri,Sabah
+H00701,44,K,Tekirdağ,Farketmez
+H00702,68,E,Kırıkkale,Farketmez
+H00703,53,E,Karaman,Sabah
+H00704,52,E,Karaman,Sabah
+H00705,55,K,Kırklareli,Sabah
+H00706,46,E,İstanbul,Öğleden Sonra
+H00707,52,K,Hatay,Sabah
+H00708,41,E,Kilis,Farketmez
+H00709,26,K,Gaziantep,Sabah
+H00710,57,E,Bayburt,Öğleden Sonra
+H00711,39,E,Kayseri,Farketmez
+H00712,41,E,Yozgat,Farketmez
+H00713,51,E,Artvin,Öğleden Sonra
+H00714,39,K,Çanakkale,Sabah
+H00715,56,K,Niğde,Öğleden Sonra
+H00716,59,K,Bartın,Farketmez
+H00717,45,E,Balıkesir,Farketmez
+H00718,64,K,Ordu,Farketmez
+H00719,47,E,Tekirdağ,Öğleden Sonra
+H00720,21,E,Ardahan,Sabah
+H00721,69,K,Tekirdağ,Farketmez
+H00722,23,E,Aydın,Farketmez
+H00723,18,K,Uşak,Öğleden Sonra
+H00724,74,E,Kastamonu,Öğleden Sonra
+H00725,38,E,Malatya,Farketmez
+H00726,44,K,Ankara,Sabah
+H00727,24,K,Bursa,Sabah
+H00728,24,E,Tekirdağ,Sabah
+H00729,65,K,Kırklareli,Sabah
+H00730,46,E,Bingöl,Farketmez
+H00731,42,K,Antalya,Öğleden Sonra
+H00732,52,E,Hakkari,Öğleden Sonra
+H00733,32,K,Giresun,Öğleden Sonra
+H00734,25,K,Çanakkale,Farketmez
+H00735,51,K,Adıyaman,Farketmez
+H00736,72,E,Bursa,Öğleden Sonra
+H00737,40,K,Nevşehir,Sabah
+H00738,29,K,Bolu,Öğleden Sonra
+H00739,37,E,Çankırı,Farketmez
+H00740,58,K,Aydın,Farketmez
+H00741,25,K,Sinop,Öğleden Sonra
+H00742,38,K,Düzce,Farketmez
+H00743,57,E,Giresun,Sabah
+H00744,61,K,Çankırı,Sabah
+H00745,33,E,Kocaeli,Sabah
+H00746,38,K,Kars,Farketmez
+H00747,66,E,Ağrı,Farketmez
+H00748,58,E,Gaziantep,Farketmez
+H00749,38,E,Kayseri,Farketmez
+H00750,40,K,Hatay,Öğleden Sonra
+H00751,37,K,Aksaray,Sabah
+H00752,55,E,Kocaeli,Sabah
+H00753,22,E,Mardin,Farketmez
+H00754,68,K,Trabzon,Sabah
+H00755,53,E,Giresun,Sabah
+H00756,48,K,Niğde,Farketmez
+H00757,41,E,Samsun,Farketmez
+H00758,73,E,Bilecik,Farketmez
+H00759,24,E,Bilecik,Öğleden Sonra
+H00760,42,K,Yozgat,Sabah
+H00761,57,E,Niğde,Farketmez
+H00762,45,K,Kırşehir,Farketmez
+H00763,18,K,Artvin,Sabah
+H00764,63,K,Siirt,Sabah
+H00765,25,E,Elazığ,Sabah
+H00766,54,K,Çankırı,Farketmez
+H00767,67,E,Zonguldak,Farketmez
+H00768,48,E,Edirne,Öğleden Sonra
+H00769,68,E,Bursa,Sabah
+H00770,68,E,Samsun,Öğleden Sonra
+H00771,34,K,Uşak,Öğleden Sonra
+H00772,45,E,Artvin,Öğleden Sonra
+H00773,54,K,Mersin,Sabah
+H00774,39,K,Hakkari,Farketmez
+H00775,42,K,Isparta,Sabah
+H00776,47,E,Mardin,Öğleden Sonra
+H00777,56,K,Kırıkkale,Farketmez
+H00778,42,E,Gümüşhane,Öğleden Sonra
+H00779,47,E,İzmir,Sabah
+H00780,85,E,Bursa,Farketmez
+H00781,44,K,Zonguldak,Sabah
+H00782,42,E,Aydın,Öğleden Sonra
+H00783,67,E,Konya,Sabah
+H00784,25,E,Adıyaman,Öğleden Sonra
+H00785,54,E,Osmaniye,Sabah
+H00786,68,E,Muğla,Farketmez
+H00787,90,K,Karaman,Sabah
+H00788,37,K,Adana,Öğleden Sonra
+H00789,68,K,Kütahya,Sabah
+H00790,50,E,Kırşehir,Sabah
+H00791,60,E,Şanlıurfa,Sabah
+H00792,90,K,Kars,Sabah
+H00793,59,E,Muğla,Öğleden Sonra
+H00794,50,K,Ardahan,Sabah
+H00795,23,E,Balıkesir,Farketmez
+H00796,46,K,Siirt,Farketmez
+H00797,59,E,Kocaeli,Öğleden Sonra
+H00798,44,E,Kocaeli,Öğleden Sonra
+H00799,46,K,Çankırı,Farketmez
+H00800,54,K,Denizli,Sabah
+H00801,57,E,Bursa,Farketmez
+H00802,63,E,Gaziantep,Öğleden Sonra
+H00803,42,K,Bingöl,Sabah
+H00804,59,E,Karabük,Sabah
+H00805,54,K,Bingöl,Farketmez
+H00806,80,K,Kahramanmaraş,Öğleden Sonra
+H00807,22,E,Elazığ,Sabah
+H00808,45,E,Sivas,Farketmez
+H00809,47,E,Bolu,Sabah
+H00810,34,K,Adıyaman,Sabah
+H00811,70,K,Eskişehir,Öğleden Sonra
+H00812,18,E,Düzce,Farketmez
+H00813,67,K,Afyonkarahisar,Sabah
+H00814,58,K,Sinop,Sabah
+H00815,75,E,Bursa,Sabah
+H00816,65,E,Antalya,Sabah
+H00817,63,E,Uşak,Sabah
+H00818,39,E,Samsun,Sabah
+H00819,24,E,Kars,Öğleden Sonra
+H00820,77,K,Amasya,Farketmez
+H00821,38,E,Uşak,Öğleden Sonra
+H00822,38,E,Artvin,Sabah
+H00823,45,K,Aksaray,Sabah
+H00824,56,K,Muş,Farketmez
+H00825,34,E,Manisa,Farketmez
+H00826,64,E,Nevşehir,Öğleden Sonra
+H00827,53,K,Ağrı,Öğleden Sonra
+H00828,60,K,Trabzon,Farketmez
+H00829,33,K,Diyarbakır,Sabah
+H00830,65,K,Hatay,Öğleden Sonra
+H00831,18,K,Gümüşhane,Farketmez
+H00832,41,E,Kahramanmaraş,Sabah
+H00833,57,E,Iğdır,Sabah
+H00834,67,E,Şırnak,Farketmez
+H00835,73,E,Karaman,Öğleden Sonra
+H00836,79,K,Şanlıurfa,Sabah
+H00837,57,K,Afyonkarahisar,Farketmez
+H00838,54,E,Adana,Öğleden Sonra
+H00839,57,K,Malatya,Farketmez
+H00840,41,K,Konya,Sabah
+H00841,69,K,Burdur,Farketmez
+H00842,50,E,Balıkesir,Öğleden Sonra
+H00843,40,K,Malatya,Öğleden Sonra
+H00844,23,E,Çankırı,Sabah
+H00845,45,E,Kocaeli,Sabah
+H00846,29,E,Gümüşhane,Farketmez
+H00847,38,E,Kayseri,Sabah
+H00848,41,K,Adana,Farketmez
+H00849,63,K,Erzincan,Farketmez
+H00850,42,E,Kilis,Sabah
+H00851,42,E,Çorum,Öğleden Sonra
+H00852,41,K,Hatay,Öğleden Sonra
+H00853,57,K,Kütahya,Öğleden Sonra
+H00854,46,K,İstanbul,Sabah
+H00855,47,E,Bolu,Farketmez
+H00856,53,K,Antalya,Öğleden Sonra
+H00857,31,K,Rize,Öğleden Sonra
+H00858,54,E,Manisa,Farketmez
+H00859,24,K,Diyarbakır,Öğleden Sonra
+H00860,70,K,Amasya,Öğleden Sonra
+H00861,60,K,Balıkesir,Öğleden Sonra
+H00862,49,K,Muş,Sabah
+H00863,45,K,Malatya,Farketmez
+H00864,26,E,Ağrı,Öğleden Sonra
+H00865,57,E,Diyarbakır,Sabah
+H00866,43,K,Kütahya,Sabah
+H00867,64,E,Kastamonu,Öğleden Sonra
+H00868,44,K,Bitlis,Sabah
+H00869,30,E,Denizli,Sabah
+H00870,60,E,Adana,Öğleden Sonra
+H00871,74,E,Eskişehir,Sabah
+H00872,64,K,Gaziantep,Sabah
+H00873,18,E,Burdur,Öğleden Sonra
+H00874,18,E,Trabzon,Öğleden Sonra
+H00875,58,E,Erzincan,Öğleden Sonra
+H00876,39,E,Muğla,Sabah
+H00877,34,E,İstanbul,Sabah
+H00878,51,E,Şırnak,Sabah
+H00879,62,K,Bilecik,Farketmez
+H00880,68,E,Karaman,Öğleden Sonra
+H00881,69,K,Nevşehir,Farketmez
+H00882,43,E,Bayburt,Farketmez
+H00883,60,K,Trabzon,Öğleden Sonra
+H00884,33,K,Niğde,Farketmez
+H00885,69,K,Bursa,Öğleden Sonra
+H00886,52,K,Edirne,Sabah
+H00887,50,E,Bilecik,Farketmez
+H00888,39,E,Eskişehir,Farketmez
+H00889,61,E,Aydın,Sabah
+H00890,65,E,Batman,Öğleden Sonra
+H00891,18,E,Adıyaman,Farketmez
+H00892,36,E,Burdur,Öğleden Sonra
+H00893,60,K,Bolu,Farketmez
+H00894,65,K,Kastamonu,Farketmez
+H00895,72,E,Nevşehir,Farketmez
+H00896,23,E,Bartın,Farketmez
+H00897,37,E,Çorum,Farketmez
+H00898,49,E,Amasya,Öğleden Sonra
+H00899,59,K,Antalya,Farketmez
+H00900,37,E,İzmir,Öğleden Sonra
+H00901,78,E,Kırşehir,Öğleden Sonra
+H00902,51,E,Bitlis,Sabah
+H00903,78,E,Konya,Öğleden Sonra
+H00904,81,E,Karabük,Farketmez
+H00905,63,E,Şanlıurfa,Farketmez
+H00906,57,E,Artvin,Farketmez
+H00907,49,E,Çankırı,Farketmez
+H00908,41,K,Elazığ,Sabah
+H00909,55,K,Isparta,Sabah
+H00910,39,E,Antalya,Öğleden Sonra
+H00911,43,E,Van,Öğleden Sonra
+H00912,34,K,Ağrı,Sabah
+H00913,31,K,Trabzon,Farketmez
+H00914,63,E,Manisa,Sabah
+H00915,54,K,Kastamonu,Sabah
+H00916,36,E,Antalya,Sabah
+H00917,65,K,Gümüşhane,Farketmez
+H00918,23,K,Gaziantep,Öğleden Sonra
+H00919,35,K,Trabzon,Sabah
+H00920,30,K,Yalova,Sabah
+H00921,51,E,Kars,Öğleden Sonra
+H00922,70,E,Manisa,Öğleden Sonra
+H00923,47,E,Ardahan,Sabah
+H00924,66,K,Yozgat,Farketmez
+H00925,79,E,Kırklareli,Farketmez
+H00926,40,K,Tunceli,Sabah
+H00927,40,E,Kars,Öğleden Sonra
+H00928,59,E,Erzurum,Sabah
+H00929,34,K,Yalova,Öğleden Sonra
+H00930,46,E,Çankırı,Farketmez
+H00931,67,E,İstanbul,Öğleden Sonra
+H00932,50,E,Nevşehir,Farketmez
+H00933,73,K,Malatya,Farketmez
+H00934,53,K,Bayburt,Farketmez
+H00935,55,E,Van,Öğleden Sonra
+H00936,18,K,Batman,Sabah
+H00937,42,E,Batman,Sabah
+H00938,65,E,Bingöl,Sabah
+H00939,30,E,Sakarya,Öğleden Sonra
+H00940,69,E,İstanbul,Farketmez
+H00941,38,E,Antalya,Farketmez
+H00942,79,K,Trabzon,Sabah
+H00943,18,E,Aksaray,Öğleden Sonra
+H00944,47,E,Antalya,Sabah
+H00945,54,E,Şırnak,Öğleden Sonra
+H00946,56,K,Kocaeli,Farketmez
+H00947,50,E,Düzce,Sabah
+H00948,53,E,Artvin,Sabah
+H00949,36,K,Bartın,Sabah
+H00950,50,E,Bingöl,Sabah
+H00951,29,E,Samsun,Öğleden Sonra
+H00952,31,E,Adana,Sabah
+H00953,20,K,Konya,Farketmez
+H00954,41,K,Afyonkarahisar,Farketmez
+H00955,75,K,Manisa,Öğleden Sonra
+H00956,48,K,Bolu,Öğleden Sonra
+H00957,32,K,Ankara,Öğleden Sonra
+H00958,47,E,Tekirdağ,Farketmez
+H00959,26,E,Çankırı,Öğleden Sonra
+H00960,44,E,Kahramanmaraş,Sabah
+H00961,66,E,Afyonkarahisar,Sabah
+H00962,79,K,Çanakkale,Sabah
+H00963,45,K,Bursa,Öğleden Sonra
+H00964,24,K,Muş,Farketmez
+H00965,46,K,Yalova,Sabah
+H00966,68,K,Afyonkarahisar,Sabah
+H00967,40,E,Bursa,Farketmez
+H00968,31,E,Trabzon,Farketmez
+H00969,62,K,Kırklareli,Öğleden Sonra
+H00970,68,K,Zonguldak,Öğleden Sonra
+H00971,28,E,Bolu,Farketmez
+H00972,29,K,Kastamonu,Sabah
+H00973,51,K,İstanbul,Farketmez
+H00974,28,K,Kahramanmaraş,Farketmez
+H00975,39,E,Gaziantep,Farketmez
+H00976,52,E,Kütahya,Sabah
+H00977,72,K,Bartın,Farketmez
+H00978,47,E,Denizli,Sabah
+H00979,48,K,Mersin,Farketmez
+H00980,40,K,Tekirdağ,Öğleden Sonra
+H00981,47,K,Ankara,Öğleden Sonra
+H00982,52,E,Kocaeli,Öğleden Sonra
+H00983,46,K,Adıyaman,Sabah
+H00984,39,K,Kütahya,Öğleden Sonra
+H00985,80,E,Bingöl,Öğleden Sonra
+H00986,21,E,Erzincan,Sabah
+H00987,18,E,Nevşehir,Farketmez
+H00988,72,E,Sakarya,Farketmez
+H00989,55,K,Artvin,Sabah
+H00990,40,K,Sakarya,Farketmez
+H00991,25,E,Erzincan,Farketmez
+H00992,49,E,Kahramanmaraş,Farketmez
+H00993,72,K,Tunceli,Öğleden Sonra
+H00994,52,K,Rize,Öğleden Sonra
+H00995,60,E,Adıyaman,Farketmez
+H00996,51,K,Malatya,Farketmez
+H00997,21,K,Siirt,Farketmez
+H00998,43,K,Tunceli,Öğleden Sonra
+H00999,34,K,Batman,Farketmez
+H01000,26,K,Adıyaman,Farketmez
