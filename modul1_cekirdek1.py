@@ -35,6 +35,11 @@ DURUMLAR_VE_ONAY = [
     ("Tamamlandı", "Onaylandı"),
 ]
 
+# Tarihe göre uygun durumlar: geçmiş randevu "Beklemede/Onaylandı" olamaz,
+# gelecek randevu "Tamamlandı" olamaz.
+GECMIS_DURUMLAR = [d for d in DURUMLAR_VE_ONAY if d[0] in ("Tamamlandı", "İptal Edildi")]
+GELECEK_DURUMLAR = [d for d in DURUMLAR_VE_ONAY if d[0] in ("Onaylandı", "Beklemede", "İptal Edildi")]
+
 
 def hasta_uret(adet=500):
     hastalar = []
@@ -61,17 +66,36 @@ def hasta_uret(adet=500):
 
 def randevu_uret(hastalar, adet=1500):
     randevular = []
-    baslangic_tarihi = datetime.now().date() - timedelta(days=15)
+    bugun = datetime.now().date()
+    baslangic_tarihi = bugun - timedelta(days=15)
     poliklinik_listesi = list(POLIKLINIKLER.keys())
 
-    for r_id in range(1, adet + 1):
+    # İptal edilmeyen (aktif) randevuların dolu slotları
+    dolu_doktor_slotlari = set()
+    dolu_hasta_slotlari = set()
+
+    r_id = 1
+    while r_id <= adet:
         hasta = random.choice(hastalar)
         poliklinik = random.choice(poliklinik_listesi)
         doktor = random.choice(POLIKLINIKLER[poliklinik])
         gun_farki = random.randint(0, 30)
-        randevu_tarihi = (baslangic_tarihi + timedelta(days=gun_farki)).isoformat()
+        randevu_gunu = baslangic_tarihi + timedelta(days=gun_farki)
+        randevu_tarihi = randevu_gunu.isoformat()
         zaman_dilimi, saat = random.choice(SAAT_DILIMLERI)
-        durum, onay_durumu = random.choice(DURUMLAR_VE_ONAY)
+
+        # Durum, randevunun geçmişte mi gelecekte mi olduğuna göre seçilir
+        secenekler = GECMIS_DURUMLAR if randevu_gunu < bugun else GELECEK_DURUMLAR
+        durum, onay_durumu = random.choice(secenekler)
+
+        # Aktif randevularda doktor ve hasta çakışması olmamalı
+        if durum != "İptal Edildi":
+            doktor_slot = (doktor, randevu_tarihi, saat)
+            hasta_slot = (hasta["hasta_id"], randevu_tarihi, saat)
+            if doktor_slot in dolu_doktor_slotlari or hasta_slot in dolu_hasta_slotlari:
+                continue  # çakışma var, yeniden dene
+            dolu_doktor_slotlari.add(doktor_slot)
+            dolu_hasta_slotlari.add(hasta_slot)
 
         randevular.append(
             {
@@ -86,6 +110,7 @@ def randevu_uret(hastalar, adet=1500):
                 "onay_durumu": onay_durumu,
             }
         )
+        r_id += 1
     return randevular
 
 
@@ -98,8 +123,11 @@ def csv_kaydet(dosya_adi, satirlar, alanlar):
 
 def sqlite_kaydet(db_adi, hastalar, randevular):
     conn = sqlite3.connect(db_adi)
+    conn.execute("PRAGMA foreign_keys = ON")
     cur = conn.cursor()
 
+    cur.execute("DROP INDEX IF EXISTS ux_doktor_slot")
+    cur.execute("DROP INDEX IF EXISTS ux_hasta_slot")
     cur.execute("DROP TABLE IF EXISTS randevular")
     cur.execute("DROP TABLE IF EXISTS hastalar")
 
@@ -131,6 +159,22 @@ def sqlite_kaydet(db_adi, hastalar, randevular):
             onay_durumu TEXT NOT NULL,
             FOREIGN KEY (hasta_id) REFERENCES hastalar (hasta_id)
         )
+        """
+    )
+
+    # Aktif (iptal edilmemiş) randevularda aynı doktor/hasta aynı slota birden fazla kez yazılamaz
+    cur.execute(
+        """
+        CREATE UNIQUE INDEX ux_doktor_slot
+        ON randevular (doktor, randevu_tarihi, saat)
+        WHERE durum != 'İptal Edildi'
+        """
+    )
+    cur.execute(
+        """
+        CREATE UNIQUE INDEX ux_hasta_slot
+        ON randevular (hasta_id, randevu_tarihi, saat)
+        WHERE durum != 'İptal Edildi'
         """
     )
 
