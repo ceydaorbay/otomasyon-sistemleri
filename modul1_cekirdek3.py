@@ -1,24 +1,45 @@
+"""
+MHRS Projesi - Modül 1: Veri Yönetimi ve Sentetik Veri Ekibi
+Çekirdek 3: Poliklinik ve doktor çalışma saatleri listesini oluşturan tablo.
+
+Çekirdek 1 (modul1_cekirdek1.py) ile birebir uyumlu 12 poliklinik, 24 doktor ve
+hafta içi 8 saat dilimini içerir. Yalnızca Python standart kütüphanesi kullanır.
+"""
+
+import argparse
 import csv
+import os
 import sqlite3
-from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-
-# modul1_cekirdek1.py ile birebir uyumlu poliklinik, doktor ve saat dilimi tanımları
+# modul1_cekirdek1.py ile birebir uyumlu poliklinik ve doktor tanımları
 POLIKLINIKLER = {
     "Dahiliye": ["Dr. Ahmet Yılmaz", "Dr. Elif Kaya"],
     "Kardiyoloji": ["Dr. Mehmet Demir", "Dr. Zeynep Çelik"],
+    "Gastroenteroloji": ["Dr. Kemal Öztürk", "Dr. Seda Aksoy"],
     "Göz Hastalıkları": ["Dr. Canan Aydın", "Dr. Burak Şahin"],
     "Kulak Burun Boğaz": ["Dr. Selin Arslan", "Dr. Emre Koç"],
     "Ortopedi": ["Dr. Hakan Yıldız", "Dr. Merve Özdemir"],
+    "Nöroloji": ["Dr. Tarık Güneş", "Dr. Deniz Polat"],
+    "Dermatoloji": ["Dr. İrem Kılıç", "Dr. Ozan Kurt"],
+    "Göğüs Hastalıkları": ["Dr. Murat Erdoğan", "Dr. Aslı Çetin"],
+    "Üroloji": ["Dr. Serkan Taş", "Dr. Cenk Acar"],
+    "Kadın Hastalıkları ve Doğum": ["Dr. Yasemin Doğan", "Dr. Pınar Bulut"],
+    "Psikiyatri": ["Dr. Barış Yüksel", "Dr. Meltem Eren"],
 }
 
 POLIKLINIK_DETAYLARI = {
-    "Dahiliye": {"blok_kat": "A Blok - 1. Kat", "varsayilan_slot_dk": 30},
-    "Kardiyoloji": {"blok_kat": "A Blok - 2. Kat", "varsayilan_slot_dk": 30},
-    "Göz Hastalıkları": {"blok_kat": "B Blok - 1. Kat", "varsayilan_slot_dk": 30},
-    "Kulak Burun Boğaz": {"blok_kat": "B Blok - 2. Kat", "varsayilan_slot_dk": 30},
-    "Ortopedi": {"blok_kat": "C Blok - Zemin Kat", "varsayilan_slot_dk": 30},
+    "Dahiliye": {"blok_kat": "A Blok - 1. Kat", "slot_suresi_dk": 30},
+    "Kardiyoloji": {"blok_kat": "A Blok - 2. Kat", "slot_suresi_dk": 30},
+    "Gastroenteroloji": {"blok_kat": "A Blok - 3. Kat", "slot_suresi_dk": 30},
+    "Göz Hastalıkları": {"blok_kat": "B Blok - 1. Kat", "slot_suresi_dk": 30},
+    "Kulak Burun Boğaz": {"blok_kat": "B Blok - 2. Kat", "slot_suresi_dk": 30},
+    "Ortopedi": {"blok_kat": "C Blok - Zemin Kat", "slot_suresi_dk": 30},
+    "Nöroloji": {"blok_kat": "C Blok - 1. Kat", "slot_suresi_dk": 30},
+    "Dermatoloji": {"blok_kat": "B Blok - 3. Kat", "slot_suresi_dk": 30},
+    "Göğüs Hastalıkları": {"blok_kat": "C Blok - 2. Kat", "slot_suresi_dk": 30},
+    "Üroloji": {"blok_kat": "D Blok - 1. Kat", "slot_suresi_dk": 30},
+    "Kadın Hastalıkları ve Doğum": {"blok_kat": "D Blok - 2. Kat", "slot_suresi_dk": 30},
+    "Psikiyatri": {"blok_kat": "D Blok - 3. Kat", "slot_suresi_dk": 30},
 }
 
 SAAT_DILIMLERI = [
@@ -32,31 +53,65 @@ SAAT_DILIMLERI = [
     ("Öğleden Sonra", "16:30"),
 ]
 
+# Çekirdek 1 hafta içi günler (weekday() < 5) için randevu üretir; hafta sonu kapalıdır.
 GUNLER = [
-    (1, "Pazartesi", "Normal Poliklinik"),
-    (2, "Salı", "Normal Poliklinik"),
-    (3, "Çarşamba", "Normal Poliklinik"),
-    (4, "Perşembe", "Normal Poliklinik"),
-    (5, "Cuma", "Normal Poliklinik"),
-    (6, "Cumartesi", "Hafta Sonu Polikliniği"),
-    (7, "Pazar", "Hafta Sonu Polikliniği"),
+    (1, "Pazartesi", "Normal Poliklinik", 1),
+    (2, "Salı", "Normal Poliklinik", 1),
+    (3, "Çarşamba", "Normal Poliklinik", 1),
+    (4, "Perşembe", "Normal Poliklinik", 1),
+    (5, "Cuma", "Normal Poliklinik", 1),
+    (6, "Cumartesi", "Hafta Sonu (Kapalı)", 0),
+    (7, "Pazar", "Hafta Sonu (Kapalı)", 0),
+]
+
+POLIKLINIK_ALANLARI = [
+    "poliklinik_id",
+    "poliklinik",
+    "blok_kat",
+    "calisma_gunleri",
+    "hafta_sonu_acik_mi",
+    "sabah_baslangic",
+    "sabah_bitis",
+    "ogle_arasi",
+    "ogleden_sonra_baslangic",
+    "ogleden_sonra_bitis",
+    "gunluk_slot_sayisi",
+    "doktor_sayisi",
+    "aktif_mi",
+]
+
+CALISMA_SAATI_ALANLARI = [
+    "calisma_id",
+    "poliklinik_id",
+    "poliklinik",
+    "doktor",
+    "gun_no",
+    "gun_adi",
+    "vardiya_turu",
+    "zaman_dilimi",
+    "saat",
+    "slot_suresi_dk",
+    "aktif_mi",
 ]
 
 
 def poliklinik_uret():
-    poliklinikler = []
+    """12 poliklinik için genel çalışma düzeni kayıtlarını üretir."""
     sabah_saatleri = [saat for dilim, saat in SAAT_DILIMLERI if dilim == "Sabah"]
     ogleden_sonra_saatleri = [
         saat for dilim, saat in SAAT_DILIMLERI if dilim == "Öğleden Sonra"
     ]
 
-    for p_id, (poliklinik_adi, doktorlar) in enumerate(POLIKLINIKLER.items(), start=1):
+    poliklinikler = []
+    for i, (poliklinik_adi, doktorlar) in enumerate(POLIKLINIKLER.items(), start=1):
         detay = POLIKLINIK_DETAYLARI[poliklinik_adi]
         poliklinikler.append(
             {
-                "poliklinik_id": p_id,
+                "poliklinik_id": f"P{i:03d}",
                 "poliklinik": poliklinik_adi,
                 "blok_kat": detay["blok_kat"],
+                "calisma_gunleri": "Pazartesi - Cuma",
+                "hafta_sonu_acik_mi": 0,
                 "sabah_baslangic": sabah_saatleri[0],
                 "sabah_bitis": "12:00",
                 "ogle_arasi": "12:00 - 13:30",
@@ -71,20 +126,21 @@ def poliklinik_uret():
 
 
 def calisma_saati_uret(poliklinikler):
-    calisma_saatleri = []
+    """Her doktor için gün ve saat dilimi bazlı çalışma saatleri tablosunu üretir."""
     poliklinik_id_haritasi = {p["poliklinik"]: p["poliklinik_id"] for p in poliklinikler}
+    calisma_saatleri = []
 
     c_id = 1
     for poliklinik_adi, doktorlar in POLIKLINIKLER.items():
         poliklinik_id = poliklinik_id_haritasi[poliklinik_adi]
-        slot_suresi_dk = POLIKLINIK_DETAYLARI[poliklinik_adi]["varsayilan_slot_dk"]
+        slot_suresi_dk = POLIKLINIK_DETAYLARI[poliklinik_adi]["slot_suresi_dk"]
 
         for doktor in doktorlar:
-            for gun_no, gun_adi, vardiya_turu in GUNLER:
+            for gun_no, gun_adi, vardiya_turu, aktif_mi in GUNLER:
                 for zaman_dilimi, saat in SAAT_DILIMLERI:
                     calisma_saatleri.append(
                         {
-                            "calisma_id": c_id,
+                            "calisma_id": f"CS{c_id:04d}",
                             "poliklinik_id": poliklinik_id,
                             "poliklinik": poliklinik_adi,
                             "doktor": doktor,
@@ -94,7 +150,7 @@ def calisma_saati_uret(poliklinikler):
                             "zaman_dilimi": zaman_dilimi,
                             "saat": saat,
                             "slot_suresi_dk": slot_suresi_dk,
-                            "aktif_mi": 1,
+                            "aktif_mi": aktif_mi,
                         }
                     )
                     c_id += 1
@@ -102,29 +158,31 @@ def calisma_saati_uret(poliklinikler):
 
 
 def csv_kaydet(dosya_adi, satirlar, alanlar):
-    dosya_yolu = BASE_DIR / dosya_adi
-    with open(dosya_yolu, mode="w", newline="", encoding="utf-8-sig") as f:
+    with open(dosya_adi, mode="w", newline="", encoding="utf-8-sig") as f:
         yazici = csv.DictWriter(f, fieldnames=alanlar)
         yazici.writeheader()
-        yazici.writerows(satirlar)
+        if satirlar:
+            yazici.writerows(satirlar)
 
 
 def sqlite_kaydet(db_adi, poliklinikler, calisma_saatleri):
-    db_yolu = BASE_DIR / db_adi
-    conn = sqlite3.connect(db_yolu)
+    conn = sqlite3.connect(db_adi)
     conn.execute("PRAGMA foreign_keys = ON")
     cur = conn.cursor()
 
     cur.execute("DROP INDEX IF EXISTS ux_doktor_gun_saat")
+    cur.execute("DROP INDEX IF EXISTS ix_calisma_poliklinik_gun")
     cur.execute("DROP TABLE IF EXISTS doktor_calisma_saatleri")
     cur.execute("DROP TABLE IF EXISTS poliklinikler")
 
     cur.execute(
         """
         CREATE TABLE poliklinikler (
-            poliklinik_id INTEGER PRIMARY KEY,
+            poliklinik_id TEXT PRIMARY KEY,
             poliklinik TEXT NOT NULL UNIQUE,
             blok_kat TEXT NOT NULL,
+            calisma_gunleri TEXT NOT NULL,
+            hafta_sonu_acik_mi INTEGER NOT NULL DEFAULT 0,
             sabah_baslangic TEXT NOT NULL,
             sabah_bitis TEXT NOT NULL,
             ogle_arasi TEXT NOT NULL,
@@ -140,11 +198,11 @@ def sqlite_kaydet(db_adi, poliklinikler, calisma_saatleri):
     cur.execute(
         """
         CREATE TABLE doktor_calisma_saatleri (
-            calisma_id INTEGER PRIMARY KEY,
-            poliklinik_id INTEGER NOT NULL,
+            calisma_id TEXT PRIMARY KEY,
+            poliklinik_id TEXT NOT NULL,
             poliklinik TEXT NOT NULL,
             doktor TEXT NOT NULL,
-            gun_no INTEGER NOT NULL,
+            gun_no INTEGER NOT NULL CHECK (gun_no BETWEEN 1 AND 7),
             gun_adi TEXT NOT NULL,
             vardiya_turu TEXT NOT NULL,
             zaman_dilimi TEXT NOT NULL,
@@ -162,88 +220,69 @@ def sqlite_kaydet(db_adi, poliklinikler, calisma_saatleri):
         ON doktor_calisma_saatleri (doktor, gun_no, saat)
         """
     )
-
-    cur.executemany(
+    cur.execute(
         """
-        INSERT INTO poliklinikler (
-            poliklinik_id, poliklinik, blok_kat, sabah_baslangic, sabah_bitis,
-            ogle_arasi, ogleden_sonra_baslangic, ogleden_sonra_bitis,
-            gunluk_slot_sayisi, doktor_sayisi, aktif_mi
-        )
-        VALUES (
-            :poliklinik_id, :poliklinik, :blok_kat, :sabah_baslangic, :sabah_bitis,
-            :ogle_arasi, :ogleden_sonra_baslangic, :ogleden_sonra_bitis,
-            :gunluk_slot_sayisi, :doktor_sayisi, :aktif_mi
-        )
-        """,
-        poliklinikler,
+        CREATE INDEX ix_calisma_poliklinik_gun
+        ON doktor_calisma_saatleri (poliklinik, gun_no, aktif_mi)
+        """
     )
 
-    cur.executemany(
-        """
-        INSERT INTO doktor_calisma_saatleri (
-            calisma_id, poliklinik_id, poliklinik, doktor, gun_no, gun_adi,
-            vardiya_turu, zaman_dilimi, saat, slot_suresi_dk, aktif_mi
+    if poliklinikler:
+        cur.executemany(
+            f"INSERT INTO poliklinikler ({', '.join(POLIKLINIK_ALANLARI)}) "
+            f"VALUES ({', '.join(':' + k for k in POLIKLINIK_ALANLARI)})",
+            poliklinikler,
         )
-        VALUES (
-            :calisma_id, :poliklinik_id, :poliklinik, :doktor, :gun_no, :gun_adi,
-            :vardiya_turu, :zaman_dilimi, :saat, :slot_suresi_dk, :aktif_mi
+
+    if calisma_saatleri:
+        cur.executemany(
+            f"INSERT INTO doktor_calisma_saatleri ({', '.join(CALISMA_SAATI_ALANLARI)}) "
+            f"VALUES ({', '.join(':' + k for k in CALISMA_SAATI_ALANLARI)})",
+            calisma_saatleri,
         )
-        """,
-        calisma_saatleri,
-    )
 
     conn.commit()
     conn.close()
 
 
 def main():
+    ap = argparse.ArgumentParser(
+        description="MHRS Çekirdek 3 - Poliklinik ve doktor çalışma saatleri tablosu üretici"
+    )
+    ap.add_argument("--cikti", default=".", help="Çıktı klasörü (varsayılan: .)")
+    ap.add_argument(
+        "--db",
+        default="mhrs_modul1.db",
+        help="SQLite veritabanı dosya adı veya yolu (varsayılan: mhrs_modul1.db)",
+    )
+    args = ap.parse_args()
+
+    os.makedirs(args.cikti, exist_ok=True)
+
     poliklinikler = poliklinik_uret()
     calisma_saatleri = calisma_saati_uret(poliklinikler)
 
-    csv_kaydet(
-        "poliklinikler.csv",
-        poliklinikler,
-        [
-            "poliklinik_id",
-            "poliklinik",
-            "blok_kat",
-            "sabah_baslangic",
-            "sabah_bitis",
-            "ogle_arasi",
-            "ogleden_sonra_baslangic",
-            "ogleden_sonra_bitis",
-            "gunluk_slot_sayisi",
-            "doktor_sayisi",
-            "aktif_mi",
-        ],
+    poliklinikler_csv = os.path.join(args.cikti, "poliklinikler.csv")
+    calisma_csv = os.path.join(args.cikti, "doktor_calisma_saatleri.csv")
+    db_yolu = (
+        args.db
+        if os.path.isabs(args.db) or os.path.dirname(args.db)
+        else os.path.join(args.cikti, args.db)
     )
-    csv_kaydet(
-        "doktor_calisma_saatleri.csv",
-        calisma_saatleri,
-        [
-            "calisma_id",
-            "poliklinik_id",
-            "poliklinik",
-            "doktor",
-            "gun_no",
-            "gun_adi",
-            "vardiya_turu",
-            "zaman_dilimi",
-            "saat",
-            "slot_suresi_dk",
-            "aktif_mi",
-        ],
-    )
-    sqlite_kaydet("mhrs_modul1.db", poliklinikler, calisma_saatleri)
+    db_dir = os.path.dirname(db_yolu)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
 
+    csv_kaydet(poliklinikler_csv, poliklinikler, POLIKLINIK_ALANLARI)
+    csv_kaydet(calisma_csv, calisma_saatleri, CALISMA_SAATI_ALANLARI)
+    sqlite_kaydet(db_yolu, poliklinikler, calisma_saatleri)
+
+    aktif_kayit = sum(1 for c in calisma_saatleri if c["aktif_mi"] == 1)
     print(
-        f"Tamamlandı! {len(poliklinikler)} poliklinik ve "
-        f"{len(calisma_saatleri)} doktor çalışma saati kaydı üretildi."
+        f"Çekirdek 3 tamamlandı: {len(poliklinikler)} poliklinik, "
+        f"{len(calisma_saatleri)} çalışma saati kaydı ({aktif_kayit} aktif hafta içi slot) üretildi."
     )
-    print(
-        "Çıktılar: poliklinikler.csv, doktor_calisma_saatleri.csv, mhrs_modul1.db"
-    )
+    print(f"Çıktılar: {poliklinikler_csv}, {calisma_csv}, {db_yolu}")
 
 
 if __name__ == "__main__":
