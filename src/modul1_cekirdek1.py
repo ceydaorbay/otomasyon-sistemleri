@@ -14,14 +14,26 @@ import random
 import sqlite3
 from datetime import datetime, timedelta
 
-from modul1_sabitler import (
-    DOKTORLAR,
-    ILLER,
-    IL_AGIRLIKLARI,
-    POLIKLINIK_DOKTORLARI,
-    POLIKLINIK_LISTESI,
-    SAAT_DILIMLERI,
-)
+try:
+    from src.modul1_sabitler import (
+        DOKTORLAR,
+        ILLER,
+        IL_AGIRLIKLARI,
+        POLIKLINIK_DOKTORLARI,
+        POLIKLINIK_LISTESI,
+        SAAT_DILIMLERI,
+        VARSAYILAN_VERI_DIZINI,
+    )
+except ImportError:
+    from modul1_sabitler import (
+        DOKTORLAR,
+        ILLER,
+        IL_AGIRLIKLARI,
+        POLIKLINIK_DOKTORLARI,
+        POLIKLINIK_LISTESI,
+        SAAT_DILIMLERI,
+        VARSAYILAN_VERI_DIZINI,
+    )
 
 SABAH_SAATLERI = [s for s in SAAT_DILIMLERI if s[0] == "Sabah"]
 OGLEDEN_SONRA_SAATLERI = [s for s in SAAT_DILIMLERI if s[0] == "Öğleden Sonra"]
@@ -216,6 +228,7 @@ def sqlite_kaydet(db_adi, hastalar, doktorlar, randevular):
     cur.execute("DROP TABLE IF EXISTS randevular")
     cur.execute("DROP TABLE IF EXISTS sikayetler")
     cur.execute("DROP TABLE IF EXISTS hasta_noshow_gecmisi")
+    cur.execute("DROP TABLE IF EXISTS doktor_calisma_saatleri")
     cur.execute("DROP TABLE IF EXISTS doktorlar")
     cur.execute("DROP TABLE IF EXISTS hastalar")
 
@@ -327,7 +340,7 @@ def main():
     ap.add_argument("--randevu-sayisi", type=int, default=2000, help="Üretilecek randevu sayısı")
     ap.add_argument("--seed", type=int, default=42, help="Tekrarlanabilirlik için rastgelelik tohumu")
     ap.add_argument("--referans-tarih", help="Tekrarlanabilirlik için sabit referans tarih (YYYY-MM-DD)")
-    ap.add_argument("--cikti", default=".", help="Çıktı klasörü")
+    ap.add_argument("--cikti", default=VARSAYILAN_VERI_DIZINI, help="Çıktı klasörü (varsayılan: data/)")
     ap.add_argument("--db", default="mhrs_modul1.db", help="SQLite veritabanı dosya adı veya yolu")
     args = ap.parse_args()
 

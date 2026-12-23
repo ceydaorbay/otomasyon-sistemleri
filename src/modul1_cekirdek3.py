@@ -17,11 +17,20 @@ import csv
 import os
 import sqlite3
 
-from modul1_sabitler import (
-    POLIKLINIK_DOKTORLARI,
-    POLIKLINIK_LISTESI,
-    SAAT_DILIMLERI,
-)
+try:
+    from src.modul1_sabitler import (
+        POLIKLINIK_DOKTORLARI,
+        POLIKLINIK_LISTESI,
+        SAAT_DILIMLERI,
+        VARSAYILAN_VERI_DIZINI,
+    )
+except ImportError:
+    from modul1_sabitler import (
+        POLIKLINIK_DOKTORLARI,
+        POLIKLINIK_LISTESI,
+        SAAT_DILIMLERI,
+        VARSAYILAN_VERI_DIZINI,
+    )
 
 POLIKLINIK_DETAYLARI = {
     "Dahiliye": {"blok_kat": "A Blok - 1. Kat", "slot_suresi_dk": 30},
@@ -250,7 +259,7 @@ def main():
     ap = argparse.ArgumentParser(
         description="MHRS Çekirdek 3 - Poliklinik ve doktor çalışma saatleri tablosu üretici"
     )
-    ap.add_argument("--cikti", default=".", help="Çıktı klasörü (varsayılan: .)")
+    ap.add_argument("--cikti", default=VARSAYILAN_VERI_DIZINI, help="Çıktı klasörü (varsayılan: data/)")
     ap.add_argument(
         "--db",
         default="mhrs_modul1.db",

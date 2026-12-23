@@ -13,6 +13,11 @@ import os
 import random
 import sqlite3
 
+try:
+    from src.modul1_sabitler import VARSAYILAN_VERI_DIZINI
+except ImportError:
+    from modul1_sabitler import VARSAYILAN_VERI_DIZINI
+
 KRONIK_AGIRLIKLAR = {
     "Koroner Arter Hastalığı": 0.60,
     "Kronik Böbrek Hastalığı": 0.55,
@@ -124,7 +129,7 @@ def _csv_yaz(yol, alanlar, satirlar):
             writer.writerows(satirlar)
 
 
-def zenginlestir(cikti_dizini=".", db_yolu=None, seed=42):
+def zenginlestir(cikti_dizini=VARSAYILAN_VERI_DIZINI, db_yolu=None, seed=42):
     rng = random.Random(seed)
     hastalar_csv = os.path.join(cikti_dizini, "hastalar.csv")
     if not os.path.exists(hastalar_csv):
@@ -217,7 +222,7 @@ def main():
     ap = argparse.ArgumentParser(
         description="MHRS Modül 1 / Bonus 2 - Kronik hastalık ve aciliyet katsayısı"
     )
-    ap.add_argument("--cikti", default=".", help="CSV ve veritabanı klasörü")
+    ap.add_argument("--cikti", default=VARSAYILAN_VERI_DIZINI, help="CSV ve veritabanı klasörü (varsayılan: data/)")
     ap.add_argument("--db", default="mhrs_modul1.db", help="SQLite veritabanı dosya adı veya yolu")
     ap.add_argument("--seed", type=int, default=42, help="Rastgelelik tohumu")
     args = ap.parse_args()

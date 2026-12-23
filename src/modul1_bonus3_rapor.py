@@ -14,6 +14,11 @@ import sqlite3
 import statistics
 from collections import Counter
 
+try:
+    from src.modul1_sabitler import VARSAYILAN_RAPOR_DIZINI, VARSAYILAN_VERI_DIZINI
+except ImportError:
+    from modul1_sabitler import VARSAYILAN_RAPOR_DIZINI, VARSAYILAN_VERI_DIZINI
+
 
 def _yas_grubu(yas: int) -> str:
     if yas < 30:
@@ -337,7 +342,11 @@ def main():
     ap = argparse.ArgumentParser(
         description="MHRS Modül 1 / Bonus 3 - Veri seti özet istatistik raporlayıcı"
     )
-    ap.add_argument("--cikti", default=".", help="Çıktı klasörü")
+    ap.add_argument("--cikti", default=VARSAYILAN_VERI_DIZINI, help="Veri klasörü (varsayılan: data/)")
+    ap.add_argument(
+        "--rapor-dizini",
+        help="Rapor çıktı klasörü (varsayılan: data/ için raporlar/, özel --cikti için aynı klasör)",
+    )
     ap.add_argument("--db", default="mhrs_modul1.db", help="SQLite veritabanı adı veya yolu")
     ap.add_argument("--rapor-md", default="modul1_ozet_raporu.md", help="Markdown rapor dosyası")
     ap.add_argument(
@@ -345,10 +354,21 @@ def main():
     )
     args = ap.parse_args()
 
-    os.makedirs(args.cikti, exist_ok=True)
+    if args.rapor_dizini:
+        rapor_dizini = args.rapor_dizini
+    elif os.path.abspath(args.cikti) == os.path.abspath(VARSAYILAN_VERI_DIZINI):
+        rapor_dizini = VARSAYILAN_RAPOR_DIZINI
+    else:
+        rapor_dizini = args.cikti
+
+    os.makedirs(rapor_dizini, exist_ok=True)
     db_yolu = _yol_coz(args.cikti, args.db)
-    md_yolu = _yol_coz(args.cikti, args.rapor_md)
-    json_yolu = _yol_coz(args.cikti, args.rapor_json)
+    md_yolu = _yol_coz(rapor_dizini, args.rapor_md)
+    json_yolu = _yol_coz(rapor_dizini, args.rapor_json)
+    for hedef in (md_yolu, json_yolu):
+        ust = os.path.dirname(hedef)
+        if ust:
+            os.makedirs(ust, exist_ok=True)
 
     veri = istatistikleri_hesapla(db_yolu)
     md_icerik = markdown_rapor_olustur(veri)

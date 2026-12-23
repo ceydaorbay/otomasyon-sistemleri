@@ -10,17 +10,39 @@ Bu proje, MHRS otomasyon sistemi için **KVKK uyumlu** sentetik hasta, doktor, p
 
 ## Dosya Yapısı
 
-### Çekirdek Görevler
-- `modul1_sabitler.py` — Ortak 81 il (nüfus ağırlıklı), 12 poliklinik, 24 normalize doktor (`D001`–`D024`) ve çalışma saat dilimleri.
-- `modul1_cekirdek1.py` — **Çekirdek 1:** Anonim hasta (`hastalar.csv`), doktor (`doktorlar.csv`) ve hafta içi çakışmasız randevu (`randevular.csv`, `mhrs_modul1.db`) tablolarını üretir.
-- `modul1_cekirdek2.py` — **Çekirdek 2:** Şikayet metinleri (`sikayetler.csv`) ve hasta bazlı geçmiş no-show verilerini (`hasta_noshow_gecmisi.csv`) üretir. Tek başına veya `--hastalar` / `--randevular` / `--db` ile Çekirdek 1'e bağlı çalışabilir.
-- `modul1_cekirdek3.py` — **Çekirdek 3:** Poliklinik (`poliklinikler.csv`) ve doktor çalışma saatleri (`doktor_calisma_saatleri.csv`) tablolarını `doktor_id` ilişkisiyle üretir (`WHERE aktif_mi = 1` ile aktif hafta içi slotlar filtrelenir).
+```text
+otomasyon-sistemleri/
+├── README.md
+├── .gitignore
+├── modul1_calistir.py                 # Tek komutla tüm akışı çalıştırır
+├── src/                               # Tüm Çekirdek ve Bonus Python modülleri
+│   ├── __init__.py
+│   ├── modul1_sabitler.py
+│   ├── modul1_cekirdek1.py
+│   ├── modul1_cekirdek2.py
+│   ├── modul1_cekirdek3.py
+│   ├── modul1_bonus1_qa.py
+│   ├── modul1_bonus2_kronik.py
+│   ├── modul1_bonus3_rapor.py
+│   └── modul1_qa.py
+├── data/                              # Üretilen 7 CSV + SQLite veritabanı
+│   └── mhrs_modul1.db
+└── raporlar/                          # Bonus 3 özet raporları
+    ├── modul1_ozet_raporu.md
+    └── modul1_ozet_istatistikler.json
+```
+
+### Çekirdek Görevler (`src/`)
+- `src/modul1_sabitler.py` — Ortak 81 il (nüfus ağırlıklı), 12 poliklinik, 24 normalize doktor (`D001`–`D024`), çalışma saat dilimleri ve varsayılan `data/` / `raporlar/` yolları.
+- `src/modul1_cekirdek1.py` — **Çekirdek 1:** Anonim hasta (`data/hastalar.csv`), doktor (`data/doktorlar.csv`) ve hafta içi çakışmasız randevu (`data/randevular.csv`, `data/mhrs_modul1.db`) tablolarını üretir.
+- `src/modul1_cekirdek2.py` — **Çekirdek 2:** Şikayet metinleri (`data/sikayetler.csv`) ve hasta bazlı geçmiş no-show verilerini (`data/hasta_noshow_gecmisi.csv`) üretir. Tek başına veya `--hastalar` / `--randevular` / `--db` ile Çekirdek 1'e bağlı çalışabilir.
+- `src/modul1_cekirdek3.py` — **Çekirdek 3:** Poliklinik (`data/poliklinikler.csv`) ve doktor çalışma saatleri (`data/doktor_calisma_saatleri.csv`) tablolarını `doktor_id` ilişkisiyle üretir (`WHERE aktif_mi = 1` ile aktif hafta içi slotlar filtrelenir).
 
 ### Tamamlayıcı (Bonus) Görevler & Çalıştırıcı
-- `modul1_bonus1_qa.py` *(ve `modul1_qa.py`)* — **Bonus 1 (Veri Temizleme QA):** Eksik/tekrarlayan PK, boşluk temizleme (`--temizle`), Foreign Key, KVKK, slot çakışması, Çekirdek 3 ve Bonus 2 tutarlılık kontrollerini çalıştırır.
-- `modul1_bonus2_kronik.py` — **Bonus 2:** Hastalara yaşa duyarlı `kronik_hastalik`, `kronik_hastalik_sayisi`, `aciliyet_katsayisi` ve şikayetlere `etkin_aciliyet_skoru` sütunlarını idempotent biçimde ekler.
-- `modul1_bonus3_rapor.py` — **Bonus 3:** Veritabanı özet istatistiklerini hesaplar; `modul1_ozet_raporu.md` ve `modul1_ozet_istatistikler.json` çıktıları üretir.
-- `modul1_calistir.py` — Çekirdek 1–3 ve Bonus 1–3 adımlarını sırayla çalıştırıp 7 tabloyu `mhrs_modul1.db` içinde birleştirir.
+- `src/modul1_bonus1_qa.py` *(ve `src/modul1_qa.py`)* — **Bonus 1 (Veri Temizleme QA):** Eksik/tekrarlayan PK, boşluk temizleme (`--temizle`), Foreign Key, KVKK, slot çakışması, Çekirdek 3 ve Bonus 2 tutarlılık kontrollerini çalıştırır.
+- `src/modul1_bonus2_kronik.py` — **Bonus 2:** Hastalara yaşa duyarlı `kronik_hastalik`, `kronik_hastalik_sayisi`, `aciliyet_katsayisi` ve şikayetlere `etkin_aciliyet_skoru` sütunlarını idempotent biçimde ekler.
+- `src/modul1_bonus3_rapor.py` — **Bonus 3:** Veritabanı özet istatistiklerini hesaplar; `raporlar/modul1_ozet_raporu.md` ve `raporlar/modul1_ozet_istatistikler.json` çıktıları üretir.
+- `modul1_calistir.py` — Çekirdek 1–3 ve Bonus 1–3 adımlarını sırayla çalıştırıp 7 tabloyu `data/mhrs_modul1.db` içinde birleştirir.
 
 ## Çalıştırma
 
@@ -38,27 +60,29 @@ python modul1_calistir.py --referans-tarih 2026-12-08 --bonus-atla
 
 ### 2. Bağımsız Çalıştırma (Bağımsızlık İlkesi)
 
+Tüm betikler varsayılan olarak `data/` (ve raporlar için `raporlar/`) klasörünü kullanır; hem doğrudan hem `python -m src.<modül>` şeklinde çalıştırılabilir:
+
 ```bash
-python modul1_cekirdek1.py --referans-tarih 2026-12-08
-python modul1_cekirdek2.py --hastalar hastalar.csv --randevular randevular.csv --db mhrs_modul1.db --referans-tarih 2026-12-08
-python modul1_cekirdek3.py
-python modul1_bonus2_kronik.py
-python modul1_bonus1_qa.py --temizle --referans-tarih 2026-12-08
-python modul1_bonus3_rapor.py
+python src/modul1_cekirdek1.py --referans-tarih 2026-12-08
+python src/modul1_cekirdek2.py --hastalar data/hastalar.csv --randevular data/randevular.csv --db data/mhrs_modul1.db --referans-tarih 2026-12-08
+python src/modul1_cekirdek3.py
+python src/modul1_bonus2_kronik.py
+python src/modul1_bonus1_qa.py --temizle --referans-tarih 2026-12-08
+python src/modul1_bonus3_rapor.py
 ```
 
 ## Üretilen Tablolar ve Çıktılar
 
 | Dosya / SQLite Tablosu | Açıklama |
 |---|---|
-| `hastalar.csv` / `hastalar` | Anonim hasta profili + Bonus 2 kronik hastalık ve `aciliyet_katsayisi` sütunları |
-| `doktorlar.csv` / `doktorlar` | 12 poliklinik için 24 normalize doktor (`doktor_id`: `D001`–`D024`) |
-| `poliklinikler.csv` / `poliklinikler` | 12 poliklinik için blok/kat ve mesai düzeni (`P001`–`P012`) |
-| `doktor_calisma_saatleri.csv` / `doktor_calisma_saatleri` | 24 doktor × 7 gün × 8 saat (`doktor_id` ilişkili; 960 aktif hafta içi, 384 pasif hafta sonu) |
-| `randevular.csv` / `randevular` | Hafta içi çakışmasız randevular (`Tamamlandı` / `Gelmedi` / `İptal Edildi` / `Onaylandı` / `Beklemede`) |
-| `sikayetler.csv` / `sikayetler` | AI Triyaj için şikayet metinleri, aciliyet etiketleri ve `etkin_aciliyet_skoru` |
-| `hasta_noshow_gecmisi.csv` / `hasta_noshow_gecmisi` | 24 aylık randevu, iptal ve gelmeme özetleri (`randevular` gözlemleriyle tutarlı) |
-| `modul1_ozet_raporu.md` / `modul1_ozet_istatistikler.json` | Bonus 3 özet istatistik raporu |
+| `data/hastalar.csv` / `hastalar` | Anonim hasta profili + Bonus 2 kronik hastalık ve `aciliyet_katsayisi` sütunları |
+| `data/doktorlar.csv` / `doktorlar` | 12 poliklinik için 24 normalize doktor (`doktor_id`: `D001`–`D024`) |
+| `data/poliklinikler.csv` / `poliklinikler` | 12 poliklinik için blok/kat ve mesai düzeni (`P001`–`P012`) |
+| `data/doktor_calisma_saatleri.csv` / `doktor_calisma_saatleri` | 24 doktor × 7 gün × 8 saat (`doktor_id` ilişkili; 960 aktif hafta içi, 384 pasif hafta sonu) |
+| `data/randevular.csv` / `randevular` | Hafta içi çakışmasız randevular (`Tamamlandı` / `Gelmedi` / `İptal Edildi` / `Onaylandı` / `Beklemede`) |
+| `data/sikayetler.csv` / `sikayetler` | AI Triyaj için şikayet metinleri, aciliyet etiketleri ve `etkin_aciliyet_skoru` |
+| `data/hasta_noshow_gecmisi.csv` / `hasta_noshow_gecmisi` | 24 aylık randevu, iptal ve gelmeme özetleri (`randevular` gözlemleriyle tutarlı) |
+| `raporlar/modul1_ozet_raporu.md` / `raporlar/modul1_ozet_istatistikler.json` | Bonus 3 özet istatistik raporu |
 
 ## Veritabanı İlişki Diyagramı (ER)
 

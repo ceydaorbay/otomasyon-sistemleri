@@ -15,8 +15,12 @@ import sqlite3
 import sys
 from datetime import datetime
 
-from modul1_cekirdek2 import ACIL_SURELER, SURELER, SURESIZ_BELIRTILER, tr_kucuk
-from modul1_sabitler import DOKTORLAR, ILLER, POLIKLINIK_LISTESI
+try:
+    from src.modul1_cekirdek2 import ACIL_SURELER, SURELER, SURESIZ_BELIRTILER, tr_kucuk
+    from src.modul1_sabitler import DOKTORLAR, ILLER, POLIKLINIK_LISTESI, VARSAYILAN_VERI_DIZINI
+except ImportError:
+    from modul1_cekirdek2 import ACIL_SURELER, SURELER, SURESIZ_BELIRTILER, tr_kucuk
+    from modul1_sabitler import DOKTORLAR, ILLER, POLIKLINIK_LISTESI, VARSAYILAN_VERI_DIZINI
 
 CSV_KURALLAR = {
     "hastalar.csv": (
@@ -82,7 +86,7 @@ def _csv_yaz(yol, alanlar, satirlar):
             writer.writerows(satirlar)
 
 
-def csv_temizle(cikti_dizini="."):
+def csv_temizle(cikti_dizini=VARSAYILAN_VERI_DIZINI):
     """CSV dosyalarındaki boşlukları düzeltir, eksik/tekrarlayan PK satırlarını temizler."""
     ozet = {}
     for dosya_adi, (pk_alan, zorunlu_alanlar) in CSV_KURALLAR.items():
@@ -130,7 +134,7 @@ def csv_temizle(cikti_dizini="."):
     return ozet
 
 
-def denetle(cikti_dizini=".", db_yolu=None, referans_dt=None):
+def denetle(cikti_dizini=VARSAYILAN_VERI_DIZINI, db_yolu=None, referans_dt=None):
     if db_yolu is None:
         db_yolu = os.path.join(cikti_dizini, "mhrs_modul1.db")
     simdi = referans_dt or datetime.now()
@@ -474,7 +478,7 @@ def main():
     ap = argparse.ArgumentParser(
         description="MHRS Modül 1 / Bonus 1 - Veri Temizleme & Kalite Denetimi (QA)"
     )
-    ap.add_argument("--cikti", default=".", help="CSV ve veritabanı klasörü")
+    ap.add_argument("--cikti", default=VARSAYILAN_VERI_DIZINI, help="CSV ve veritabanı klasörü (varsayılan: data/)")
     ap.add_argument("--db", default="mhrs_modul1.db", help="SQLite veritabanı adı veya yolu")
     ap.add_argument("--referans-tarih", help="Sabit referans tarih (YYYY-MM-DD)")
     ap.add_argument(

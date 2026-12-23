@@ -28,7 +28,10 @@ import sqlite3
 from collections import Counter
 from datetime import date, datetime, timedelta
 
-from modul1_sabitler import POLIKLINIK_LISTESI
+try:
+    from src.modul1_sabitler import POLIKLINIK_LISTESI, VARSAYILAN_VERI_DIZINI
+except ImportError:
+    from modul1_sabitler import POLIKLINIK_LISTESI, VARSAYILAN_VERI_DIZINI
 
 BELIRTILER = {
     "Kardiyoloji": [
@@ -510,7 +513,7 @@ def main():
     ap.add_argument("--hastalar", help="Çekirdek 1 hasta CSV dosyası (hasta_id sütunu zorunlu)")
     ap.add_argument("--randevular", help="Çekirdek 1 randevu CSV dosyası (no-show geçmişi korelasyonu için)")
     ap.add_argument("--referans-tarih", help="Tekrarlanabilirlik için sabit referans tarih (YYYY-MM-DD)")
-    ap.add_argument("--cikti", default=".", help="Çıktı klasörü")
+    ap.add_argument("--cikti", default=VARSAYILAN_VERI_DIZINI, help="Çıktı klasörü (varsayılan: data/)")
     ap.add_argument("--seed", type=int, default=42, help="Tekrarlanabilirlik için rastgelelik tohumu")
     ap.add_argument("--sqlite", action="store_true", help="Ayrıca SQLite veritabanı üret")
     ap.add_argument("--db", help="Hedef SQLite veritabanı yolu (örn. mevcut mhrs_modul1.db içine yazar)")

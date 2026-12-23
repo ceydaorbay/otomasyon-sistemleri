@@ -19,20 +19,34 @@ def main():
     ap.add_argument("--sikayet-sayisi", type=int, default=3000, help="Üretilecek şikayet sayısı (varsayılan: 3000)")
     ap.add_argument("--seed", type=int, default=42, help="Rastgelelik tohumu (varsayılan: 42)")
     ap.add_argument("--referans-tarih", help="Tam tekrarlanabilirlik için sabit referans tarih (YYYY-MM-DD)")
-    ap.add_argument("--cikti", default=".", help="Çıktı klasörü (varsayılan: .)")
+    kok_dizin = os.path.dirname(os.path.abspath(__file__))
+    varsayilan_veri = os.path.join(kok_dizin, "data")
+    varsayilan_rapor = os.path.join(kok_dizin, "raporlar")
+
+    ap.add_argument("--cikti", default=varsayilan_veri, help="Veri çıktı klasörü (varsayılan: data/)")
+    ap.add_argument(
+        "--rapor-dizini",
+        help="Rapor çıktı klasörü (varsayılan: data/ için raporlar/, özel --cikti için aynı klasör)",
+    )
     ap.add_argument("--qa-atla", action="store_true", help="Otomatik QA veri kalitesi kontrolünü atla")
     ap.add_argument("--bonus-atla", action="store_true", help="Bonus 2 ve Bonus 3 adımlarını atla")
     args = ap.parse_args()
 
-    kok_dizin = os.path.dirname(os.path.abspath(__file__))
-    c1_betik = os.path.join(kok_dizin, "modul1_cekirdek1.py")
-    c2_betik = os.path.join(kok_dizin, "modul1_cekirdek2.py")
-    c3_betik = os.path.join(kok_dizin, "modul1_cekirdek3.py")
-    b2_betik = os.path.join(kok_dizin, "modul1_bonus2_kronik.py")
-    b1_betik = os.path.join(kok_dizin, "modul1_bonus1_qa.py")
-    b3_betik = os.path.join(kok_dizin, "modul1_bonus3_rapor.py")
+    src_dizini = os.path.join(kok_dizin, "src")
+    c1_betik = os.path.join(src_dizini, "modul1_cekirdek1.py")
+    c2_betik = os.path.join(src_dizini, "modul1_cekirdek2.py")
+    c3_betik = os.path.join(src_dizini, "modul1_cekirdek3.py")
+    b2_betik = os.path.join(src_dizini, "modul1_bonus2_kronik.py")
+    b1_betik = os.path.join(src_dizini, "modul1_bonus1_qa.py")
+    b3_betik = os.path.join(src_dizini, "modul1_bonus3_rapor.py")
 
     cikti_dizini = os.path.abspath(args.cikti)
+    if args.rapor_dizini:
+        rapor_dizini = os.path.abspath(args.rapor_dizini)
+    elif cikti_dizini == os.path.abspath(varsayilan_veri):
+        rapor_dizini = os.path.abspath(varsayilan_rapor)
+    else:
+        rapor_dizini = cikti_dizini
     os.makedirs(cikti_dizini, exist_ok=True)
     hastalar_csv = os.path.join(cikti_dizini, "hastalar.csv")
     randevular_csv = os.path.join(cikti_dizini, "randevular.csv")
@@ -119,6 +133,7 @@ def main():
                     sys.executable,
                     b3_betik,
                     "--cikti", cikti_dizini,
+                    "--rapor-dizini", rapor_dizini,
                     "--db", db_yolu,
                 ],
             )

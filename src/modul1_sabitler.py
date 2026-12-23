@@ -1,7 +1,13 @@
 """
 MHRS Projesi - Modül 1 Ortak Sabitler
-81 il (nüfus ağırlıklı), 12 poliklinik, 24 doktor ve çalışma saat dilimleri.
+81 il (nüfus ağırlıklı), 12 poliklinik, 24 doktor, çalışma saat dilimleri ve proje yolları.
 """
+
+import os
+
+PROJE_KOKU = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VARSAYILAN_VERI_DIZINI = os.path.join(PROJE_KOKU, "data")
+VARSAYILAN_RAPOR_DIZINI = os.path.join(PROJE_KOKU, "raporlar")
 
 ILLER_AGIRLIKLI = [
     ("Adana", 2.7),
