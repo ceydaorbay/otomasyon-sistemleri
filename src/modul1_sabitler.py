@@ -7,7 +7,7 @@ import os
 
 PROJE_KOKU = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VARSAYILAN_VERI_DIZINI = os.path.join(PROJE_KOKU, "data")
-VARSAYILAN_RAPOR_DIZINI = os.path.join(PROJE_KOKU, "raporlar")
+VARSAYILAN_RAPOR_DIZINI = PROJE_KOKU
 
 ILLER_AGIRLIKLI = [
     ("Adana", 2.7),

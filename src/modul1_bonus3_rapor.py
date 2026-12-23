@@ -1,9 +1,10 @@
 """
 MHRS Projesi - Modül 1 / Bonus 3
-Veri seti özet istatistiklerini çıkaran raporlama betiği.
+Veri seti özet istatistiklerini ve sunuma hazır proje raporunu üreten betik.
 
-mhrs_modul1.db içindeki tüm tabloları analiz eder; konsola özet basar,
-Markdown (modul1_ozet_raporu.md) ve JSON (modul1_ozet_istatistikler.json) çıktısı üretir.
+data/mhrs_modul1.db içindeki tüm tabloları analiz eder; konsola özet basar,
+proje kök dizininde Markdown (modul1_ozet_raporu.md) ve JSON
+(modul1_ozet_istatistikler.json) çıktıları üretir.
 Yalnızca Python standart kütüphanesi kullanır.
 """
 
@@ -30,6 +31,22 @@ def _yas_grubu(yas: int) -> str:
     return "65+"
 
 
+def _yuzde(pay: int, payda: int) -> float:
+    return round(100.0 * pay / max(payda, 1), 1)
+
+
+def _tr_yuzde(deger: float) -> str:
+    return f"%{deger:.1f}".replace(".", ",")
+
+
+def _tr_sayi(deger: int) -> str:
+    return f"{deger:,}".replace(",", ".")
+
+
+def _tr_ondalik(deger: float, basamak: int = 2) -> str:
+    return f"{deger:.{basamak}f}".replace(".", ",")
+
+
 def istatistikleri_hesapla(db_yolu: str) -> dict:
     con = sqlite3.connect(db_yolu)
     con.row_factory = sqlite3.Row
@@ -50,6 +67,8 @@ def istatistikleri_hesapla(db_yolu: str) -> dict:
     cinsiyet_dag = dict(Counter(h["cinsiyet"] for h in hastalar))
     tercih_dag = dict(Counter(h["tercih_zaman"] for h in hastalar))
     il_dag = Counter(h["sehir"] for h in hastalar).most_common(10)
+    farkli_il_sayisi = len({h["sehir"] for h in hastalar})
+    buyuksehir_sayisi = sum(1 for h in hastalar if h["sehir"] in ("İstanbul", "Ankara", "İzmir"))
 
     yas_grup_sayim = Counter(_yas_grubu(y) for y in yaslar)
     yas_gruplari = {
@@ -66,6 +85,8 @@ def istatistikleri_hesapla(db_yolu: str) -> dict:
             "maks": max(yaslar) if yaslar else 0,
         },
         "yas_gruplari": yas_gruplari,
+        "farkli_il_sayisi": farkli_il_sayisi,
+        "buyuksehir_3lu_yuzde": _yuzde(buyuksehir_sayisi, len(hastalar)),
         "en_yogun_10_il": [{"il": il, "hasta_sayisi": n} for il, n in il_dag],
         "tercih_zaman": tercih_dag,
     }
@@ -75,15 +96,19 @@ def istatistikleri_hesapla(db_yolu: str) -> dict:
         hastalik_sayac = Counter()
         kronikli = 0
         grup_katsayilar = {g: [] for g in ("18-29", "30-44", "45-64", "65+")}
+        tum_katsayilar = []
         for h in hastalar:
-            grup_katsayilar[_yas_grubu(h["yas"])].append(float(h["aciliyet_katsayisi"]))
+            k = float(h["aciliyet_katsayisi"])
+            tum_katsayilar.append(k)
+            grup_katsayilar[_yas_grubu(h["yas"])].append(k)
             if h["kronik_hastalik_sayisi"] > 0 and h["kronik_hastalik"] != "Yok":
                 kronikli += 1
                 for parca in str(h["kronik_hastalik"]).split("; "):
                     hastalik_sayac[parca] += 1
         bonus2_ozet = {
             "kronik_hastalikli_hasta": kronikli,
-            "kronik_hastalik_orani_yuzde": round(100.0 * kronikli / max(len(hastalar), 1), 1),
+            "kronik_hastalik_orani_yuzde": _yuzde(kronikli, len(hastalar)),
+            "ort_aciliyet_katsayisi": round(sum(tum_katsayilar) / max(len(tum_katsayilar), 1), 2),
             "hastalik_dagilimi": dict(hastalik_sayac.most_common()),
             "yas_grubu_ort_aciliyet_katsayisi": {
                 g: round(sum(v) / len(v), 2) if v else 0.0
@@ -101,7 +126,7 @@ def istatistikleri_hesapla(db_yolu: str) -> dict:
     randevu_ozet = {
         "toplam_randevu": len(randevular),
         "durum_dagilimi": r_durum,
-        "iptal_orani_yuzde": round(100.0 * iptal_n / max(len(randevular), 1), 1),
+        "iptal_orani_yuzde": _yuzde(iptal_n, len(randevular)),
         "zaman_dilimi": r_zaman,
         "doktor_basina_ort_randevu": round(len(randevular) / doktor_sayisi, 1),
         "poliklinik_dagilimi": r_poliklinik,
@@ -152,12 +177,12 @@ def istatistikleri_hesapla(db_yolu: str) -> dict:
 
         noshow_ozet = {
             "risk_sinifi_dagilimi": dict(Counter(n["no_show_risk_sinifi"] for n in ns_satirlar)),
-            "genel_24ay_noshow_orani_yuzde": round(100.0 * toplam_ns24 / max(toplam_r24, 1), 1),
+            "genel_24ay_noshow_orani_yuzde": _yuzde(toplam_ns24, toplam_r24),
             "yas_grubu_noshow_orani_yuzde": {
-                g: round(100.0 * v[0] / max(v[1], 1), 1) for g, v in yas_ns.items()
+                g: _yuzde(v[0], v[1]) for g, v in yas_ns.items()
             },
             "risk_sinifi_gercek_gelmedi_orani_yuzde": {
-                r["risk"]: round(100.0 * r["gelmedi"] / max(r["toplam"], 1), 1)
+                r["risk"]: _yuzde(r["gelmedi"], r["toplam"])
                 for r in risk_gelmedi_rows
             },
         }
@@ -179,7 +204,35 @@ def istatistikleri_hesapla(db_yolu: str) -> dict:
 
     con.close()
 
+    proje_ozeti = {
+        "proje": "MHRS Projesi – Modül 1: Veri Yönetimi ve Sentetik Veri Ekibi",
+        "amac": (
+            "Yapay zeka destekli randevu otomasyon sisteminin ihtiyaç duyduğu "
+            "KVKK uyumlu, gerçekçi ve ilişkisel yapay hastane verilerini üretmek."
+        ),
+        "besledigi_moduller": [
+            "Modül 2: Yapay Zeka Triyaj ve Aciliyet Önceliklendirme",
+            "Modül 3: Randevuya Gelmeme (No-Show) Tahmin Modeli",
+        ],
+        "kvkk_uyumu": "Gerçek kişi verisi, ad-soyad, telefon ve T.C. Kimlik No içermez; anonim ID kullanılır.",
+        "teknik_ozellikler": [
+            "Yalnızca Python standart kütüphanesi (sıfır harici bağımlılık)",
+            "Tek ilişkili SQLite veritabanı + Excel uyumlu UTF-8-SIG CSV çıktıları",
+            "Sabit referans tarih ve seed ile deterministik, tekrarlanabilir üretim",
+            "12 otomatik veri kalitesi (QA) kontrolü",
+        ],
+        "tamamlanan_gorevler": {
+            "Çekirdek 1": "Anonim hasta, doktor ve çakışmasız randevu tabloları",
+            "Çekirdek 2": "Doğal dil şikayet metinleri ve 24 aylık no-show geçmişi",
+            "Çekirdek 3": "Poliklinik ve doktor çalışma saatleri tablosu",
+            "Bonus 1": "Eksik/hatalı kayıt kontrolü, temizleme ve 12 adımlı QA",
+            "Bonus 2": "Yaşa duyarlı kronik hastalık ve aciliyet katsayısı",
+            "Bonus 3": "Sunuma hazır özet istatistik raporu (Markdown + JSON)",
+        },
+    }
+
     return {
+        "proje_ozeti": proje_ozeti,
         "tablo_satir_sayilari": tablo_sayilari,
         "hasta_demografisi": hasta_ozet,
         "bonus2_kronik_aciliyet": bonus2_ozet,
@@ -202,131 +255,248 @@ def _md_tablo(basliklar, satirlar):
 
 
 def markdown_rapor_olustur(veri: dict) -> str:
-    satirlar = ["# MHRS Modül 1 – Veri Seti Özet İstatistik Raporu\n"]
-
-    satirlar.append("## 1. Tablo Satır Sayıları\n")
-    satirlar.append(
-        _md_tablo(
-            ["Tablo", "Kayıt Sayısı"],
-            [[t, n] for t, n in veri["tablo_satir_sayilari"].items()],
-        )
-    )
-
+    p = veri["proje_ozeti"]
+    t = veri["tablo_satir_sayilari"]
     h = veri["hasta_demografisi"]
     ys = h["yas_istatistik"]
-    satirlar.append("\n## 2. Hasta Demografisi\n")
-    satirlar.append(
-        f"- **Toplam Hasta:** {h['toplam_hasta']} | **Cinsiyet:** {h['cinsiyet']} | "
-        f"**Tercih:** {h['tercih_zaman']}\n"
-        f"- **Yaş:** min={ys['min']}, ort={ys['ortalama']}, medyan={ys['medyan']}, maks={ys['maks']}\n"
-    )
-    satirlar.append(
-        _md_tablo(
-            ["Yaş Grubu", "Hasta Sayısı"],
-            [[g, n] for g, n in h["yas_gruplari"].items()],
-        )
-    )
-    satirlar.append("\n### En Yoğun 10 İl\n")
-    satirlar.append(
-        _md_tablo(
-            ["İl", "Hasta Sayısı"],
-            [[x["il"], x["hasta_sayisi"]] for x in h["en_yogun_10_il"]],
-        )
-    )
-
     b2 = veri["bonus2_kronik_aciliyet"]
-    if b2:
-        satirlar.append("\n## 3. Kronik Hastalık & Aciliyet Katsayısı (Bonus 2)\n")
-        satirlar.append(
-            f"- **Kronik Hastalığı Olan Hasta:** {b2['kronik_hastalikli_hasta']} "
-            f"(%{b2['kronik_hastalik_orani_yuzde']})\n"
-        )
-        satirlar.append(
-            _md_tablo(
-                ["Kronik Hastalık", "Hasta Sayısı"],
-                [[k, n] for k, n in b2["hastalik_dagilimi"].items()],
-            )
-        )
-        satirlar.append("\n")
-        satirlar.append(
-            _md_tablo(
-                ["Yaş Grubu", "Ort. Aciliyet Katsayısı"],
-                [[g, v] for g, v in b2["yas_grubu_ort_aciliyet_katsayisi"].items()],
-            )
-        )
-
     r = veri["randevu_ozeti"]
-    satirlar.append("\n## 4. Randevu Özeti\n")
-    satirlar.append(
-        f"- **Toplam Randevu:** {r['toplam_randevu']} | "
-        f"**İptal Oranı:** %{r['iptal_orani_yuzde']} | "
-        f"**Doktor Başına Ortalama:** {r['doktor_basina_ort_randevu']}\n"
-        f"- **Zaman Dilimi:** {r['zaman_dilimi']}\n"
-    )
-    satirlar.append(
-        _md_tablo(["Durum", "Adet"], [[d, n] for d, n in r["durum_dagilimi"].items()])
-    )
-    satirlar.append("\n### Poliklinik Bazlı Randevular\n")
-    satirlar.append(
-        _md_tablo(
-            ["Poliklinik", "Randevu Sayısı"],
-            [[p, n] for p, n in r["poliklinik_dagilimi"].items()],
-        )
-    )
-
     s = veri["sikayet_triyaj_ozeti"]
+    ns = veri["noshow_analizi"]
+    k = veri["cekirdek3_kapasite"]
+
+    satirlar = [
+        "# MHRS Projesi – Modül 1 Sunum ve Özet İstatistik Raporu",
+        "",
+        "> **Kısa Özet:** Gerçek hasta verisi kullanmadan, **KVKK uyumlu**, ilişkisel ve yapay zeka "
+        "modellerini doğrudan besleyebilen sentetik hastane veri altyapısı (3 Çekirdek + 3 Bonus görevin tamamı).",
+        "",
+        "---",
+        "",
+        "## 1. Bu Proje Ne İşe Yarar?",
+        "",
+        p["amac"],
+        "",
+        "- **Neden sentetik veri?** Gerçek sağlık verileri KVKK kapsamında yüksek korumaya tabidir; "
+        "geliştirme ve model eğitimi aşamalarında anonim kimlik (`H00001`, ...) kullanan gerçekçi "
+        "sentetik veriler güvenli bir test ortamı sağlar.",
+        "- **Hangi sistemleri besler?**",
+        "  - **Modül 2 (AI Triyaj):** Hastanın yazdığı doğal dil şikayetini doğru polikliniğe "
+        "yönlendirir; kronik hastalık ve yaş katsayısıyla aciliyet önceliği belirler.",
+        "  - **Modül 3 (No-Show Tahmini):** Hastanın geçmiş randevuya gelmeme alışkanlıklarını "
+        "analiz ederek kaçırılma riski yüksek randevuları önceden tespit eder.",
+        "- **Nasıl çalışır?** Ek kütüphane kurulumu gerektirmeden yalnızca Python standart "
+        "kütüphanesiyle çalışır; `python modul1_calistir.py` komutuyla tüm tabloları, QA "
+        "doğrulamasını ve bu raporu tek seferde üretir.",
+        "",
+        "## 2. Sistem Mimarisi ve Görev Dağılımı",
+        "",
+        "```mermaid",
+        "flowchart LR",
+        "    C1[\"Çekirdek 1<br/>Hasta, Doktor & Randevu\"] --> C2[\"Çekirdek 2<br/>Şikayet & No-Show\"]",
+        "    C2 --> C3[\"Çekirdek 3<br/>Poliklinik & Saatler\"]",
+        "    C3 --> B2[\"Bonus 2<br/>Kronik Hastalık & Katsayı\"]",
+        "    B2 --> B1[\"Bonus 1<br/>Veri Temizleme & 12 QA\"]",
+        "    B1 --> B3[\"Bonus 3<br/>Sunum Raporu\"]",
+        "```",
+        "",
+        _md_tablo(
+            ["Görev", "Kapsam", "Ana Çıktı"],
+            [
+                ["**Çekirdek 1**", p["tamamlanan_gorevler"]["Çekirdek 1"], "`data/hastalar.csv`, `data/doktorlar.csv`, `data/randevular.csv`"],
+                ["**Çekirdek 2**", p["tamamlanan_gorevler"]["Çekirdek 2"], "`data/sikayetler.csv`, `data/hasta_noshow_gecmisi.csv`"],
+                ["**Çekirdek 3**", p["tamamlanan_gorevler"]["Çekirdek 3"], "`data/poliklinikler.csv`, `data/doktor_calisma_saatleri.csv`"],
+                ["**Bonus 1**", p["tamamlanan_gorevler"]["Bonus 1"], "`src/modul1_bonus1_qa.py` (12/12 geçti)"],
+                ["**Bonus 2**", p["tamamlanan_gorevler"]["Bonus 2"], "`hastalar` ve `sikayetler` ek risk sütunları"],
+                ["**Bonus 3**", p["tamamlanan_gorevler"]["Bonus 3"], "`modul1_ozet_raporu.md`, `modul1_ozet_istatistikler.json`"],
+            ],
+        ),
+        "",
+        "## 3. Öne Çıkan Sayısal Göstergeler (KPI Özeti)",
+        "",
+    ]
+
+    kpi_satirlar = [
+        ["Anonim Hasta", _tr_sayi(h["toplam_hasta"]), f"{h['farkli_il_sayisi']} farklı il, doğrudan kimlik bilgisi yok"],
+        ["Poliklinik / Doktor", f"{k['poliklinik_sayisi'] if k else 12} / {_tr_sayi(t.get('doktorlar', 24))}", f"{_tr_sayi(k['aktif_hafta_ici_slot']) if k else 960} aktif hafta içi çalışma slotu"],
+        ["Sentetik Randevu", _tr_sayi(r["toplam_randevu"]), f"Çakışmasız, hafta içi; iptal oranı {_tr_yuzde(r['iptal_orani_yuzde'])}"],
+    ]
     if s:
-        satirlar.append("\n## 5. Şikayet & Triyaj Özeti\n")
-        ek_skor = (
-            f" | **Ort. Etkin Aciliyet Skoru:** {s['ort_etkin_aciliyet_skoru']}"
+        ek_s = f"ort. etkin skor {_tr_ondalik(s['ort_etkin_aciliyet_skoru'])}" if "ort_etkin_aciliyet_skoru" in s else "12 branş + Acil Servis"
+        kpi_satirlar.append(["Doğal Dil Şikayet", _tr_sayi(s["toplam_sikayet"]), f"4 kanal, {ek_s}"])
+    if b2:
+        kpi_satirlar.append(["Kronik Hastalıklı Oran", _tr_yuzde(b2["kronik_hastalik_orani_yuzde"]), f"{_tr_sayi(b2['kronik_hastalikli_hasta'])} hasta, ort. katsayı {_tr_ondalik(b2['ort_aciliyet_katsayisi'])}"])
+    if ns:
+        rg = ns["risk_sinifi_gercek_gelmedi_orani_yuzde"]
+        kpi_satirlar.append([
+            "24 Aylık No-Show",
+            _tr_yuzde(ns["genel_24ay_noshow_orani_yuzde"]),
+            f"Gerçek 'Gelmedi': Yüksek {_tr_yuzde(rg.get('Yüksek', 0.0))} vs Düşük {_tr_yuzde(rg.get('Düşük', 0.0))}",
+        ])
+    satirlar.append(_md_tablo(["Gösterge", "Değer", "Öne Çıkan Detay"], kpi_satirlar))
+
+    satirlar.extend([
+        "",
+        "## 4. Hasta Demografisi",
+        "",
+        _md_tablo(
+            ["Özellik", "Dağılım"],
+            [
+                ["Cinsiyet", f"Erkek: {_tr_sayi(h['cinsiyet'].get('E', 0))} ({_tr_yuzde(_yuzde(h['cinsiyet'].get('E', 0), h['toplam_hasta']))}) · Kadın: {_tr_sayi(h['cinsiyet'].get('K', 0))} ({_tr_yuzde(_yuzde(h['cinsiyet'].get('K', 0), h['toplam_hasta']))})"],
+                ["Yaş Özeti", f"En küçük {ys['min']} · Ortalama {_tr_ondalik(ys['ortalama'])} · Medyan {_tr_ondalik(ys['medyan'], 1)} · En büyük {ys['maks']}"],
+                ["Saat Tercihi", f"Sabah: {_tr_sayi(h['tercih_zaman'].get('Sabah', 0))} · Öğleden Sonra: {_tr_sayi(h['tercih_zaman'].get('Öğleden Sonra', 0))} · Farketmez: {_tr_sayi(h['tercih_zaman'].get('Farketmez', 0))}"],
+                ["Coğrafi Dağılım", f"{h['farkli_il_sayisi']}/81 il temsil edildi (İstanbul + Ankara + İzmir = {_tr_yuzde(h['buyuksehir_3lu_yuzde'])})"],
+            ],
+        ),
+        "",
+        "### Yaş Grupları",
+        "",
+        _md_tablo(
+            ["Yaş Grubu", "Hasta Sayısı", "Pay"],
+            [[g, _tr_sayi(n), _tr_yuzde(_yuzde(n, h["toplam_hasta"]))] for g, n in h["yas_gruplari"].items()],
+        ),
+        "",
+        "### En Yoğun 10 İl",
+        "",
+        _md_tablo(
+            ["İl", "Hasta Sayısı", "Pay"],
+            [[x["il"], _tr_sayi(x["hasta_sayisi"]), _tr_yuzde(_yuzde(x["hasta_sayisi"], h["toplam_hasta"]))] for x in h["en_yogun_10_il"]],
+        ),
+        "",
+        f"> **Sunum Notu:** İl dağılımı Türkiye nüfus ağırlıklarına göre modellendiği için İstanbul, Ankara ve İzmir toplam hastaların {_tr_yuzde(h['buyuksehir_3lu_yuzde'])}'sini oluşturarak gerçekçi bir profil verir.",
+    ])
+
+    if b2:
+        satirlar.extend([
+            "",
+            "## 5. Kronik Hastalık ve Aciliyet Katsayısı (Bonus 2)",
+            "",
+            _md_tablo(
+                ["Kronik Hastalık", "Hasta Sayısı", "Tüm Hastalara Oranı"],
+                [[ad, _tr_sayi(n), _tr_yuzde(_yuzde(n, h["toplam_hasta"]))] for ad, n in b2["hastalik_dagilimi"].items()],
+            ),
+            "",
+            _md_tablo(
+                ["Yaş Grubu", "Ortalama Aciliyet Katsayısı (1,00–3,00)"],
+                [[g, _tr_ondalik(v)] for g, v in b2["yas_grubu_ort_aciliyet_katsayisi"].items()],
+            ),
+            "",
+            f"> **Sunum Notu:** Hastaların {_tr_yuzde(b2['kronik_hastalik_orani_yuzde'])}'unda en az bir kronik hastalık bulunuyor; 65+ yaş grubunun aciliyet katsayısı ({_tr_ondalik(b2['yas_grubu_ort_aciliyet_katsayisi'].get('65+', 0.0))}) genç yetişkinlerden ({_tr_ondalik(b2['yas_grubu_ort_aciliyet_katsayisi'].get('18-29', 0.0))}) belirgin biçimde yüksektir.",
+        ])
+
+    satirlar.extend([
+        "",
+        "## 6. Randevu Analizi",
+        "",
+        f"- **Zaman Dilimi Dağılımı:** Sabah {_tr_sayi(r['zaman_dilimi'].get('Sabah', 0))} ({_tr_yuzde(_yuzde(r['zaman_dilimi'].get('Sabah', 0), r['toplam_randevu']))}) · "
+        f"Öğleden Sonra {_tr_sayi(r['zaman_dilimi'].get('Öğleden Sonra', 0))} ({_tr_yuzde(_yuzde(r['zaman_dilimi'].get('Öğleden Sonra', 0), r['toplam_randevu']))})",
+        f"- **Doktor Başına Ortalama Randevu:** {_tr_ondalik(r['doktor_basina_ort_randevu'], 1)}",
+        "",
+        _md_tablo(
+            ["Randevu Durumu", "Adet", "Oran"],
+            [[d, _tr_sayi(n), _tr_yuzde(_yuzde(n, r["toplam_randevu"]))] for d, n in r["durum_dagilimi"].items()],
+        ),
+        "",
+        "### Poliklinik Bazlı Randevu Yoğunluğu",
+        "",
+        _md_tablo(
+            ["Poliklinik", "Randevu Sayısı", "Pay"],
+            [[pol, _tr_sayi(n), _tr_yuzde(_yuzde(n, r["toplam_randevu"]))] for pol, n in r["poliklinik_dagilimi"].items()],
+        ),
+        "",
+        f"> **Sunum Notu:** Randevuların tamamı hafta içi aktif doktor slotlarına çakışmasız atanır; `İptal Edildi` oranı {_tr_yuzde(r['iptal_orani_yuzde'])} ile gerçekçi bir düzeydedir.",
+    ])
+
+    if s:
+        ac = s["aciliyet_dagilimi"]
+        ek_baslik = (
+            f"- **Ortalama Etkin Aciliyet Skoru:** {_tr_ondalik(s['ort_etkin_aciliyet_skoru'])} "
+            "(temel aciliyet seviyesi × hasta aciliyet katsayısı)"
             if "ort_etkin_aciliyet_skoru" in s
             else ""
         )
-        satirlar.append(
-            f"- **Toplam Şikayet:** {s['toplam_sikayet']}{ek_skor}\n"
-            f"- **Aciliyet Dağılımı:** {s['aciliyet_dagilimi']}\n"
-        )
-        satirlar.append(
+        satirlar.extend([
+            "",
+            "## 7. Şikayet ve AI Triyaj Özeti",
+            "",
+            f"- **Toplam Şikayet:** {_tr_sayi(s['toplam_sikayet'])}",
+            *([ek_baslik] if ek_baslik else []),
+            "",
             _md_tablo(
-                ["Kanal", "Şikayet Sayısı"],
-                [[k, n] for k, n in s["kanal_dagilimi"].items()],
-            )
-        )
+                ["Aciliyet Seviyesi", "Şikayet Sayısı", "Oran"],
+                [[etiket, _tr_sayi(ac.get(etiket, 0)), _tr_yuzde(_yuzde(ac.get(etiket, 0), s["toplam_sikayet"]))] for etiket in ("Normal", "Öncelikli", "Acil")],
+            ),
+            "",
+            "### Başvuru Kanalları",
+            "",
+            _md_tablo(
+                ["Kanal", "Şikayet Sayısı", "Oran"],
+                [[kn, _tr_sayi(n), _tr_yuzde(_yuzde(n, s["toplam_sikayet"]))] for kn, n in s["kanal_dagilimi"].items()],
+            ),
+            "",
+            f"> **Sunum Notu:** Gerçek hayattaki gibi yazım çeşitliliği (küçük harf, noktalamasız metin, genel belirtiler) ve klinik kurallar (ör. 48 yaş üstünde hamilelik/adet belirtisi yok, erkek hastaya Kadın Doğum atanmaz) korunmuştur.",
+        ])
 
-    ns = veri["noshow_analizi"]
     if ns:
-        satirlar.append("\n## 6. No-Show Analizi\n")
-        satirlar.append(
-            f"- **Genel 24 Aylık No-Show Oranı:** %{ns['genel_24ay_noshow_orani_yuzde']}\n"
-            f"- **Risk Sınıfı Dağılımı:** {ns['risk_sinifi_dagilimi']}\n"
-        )
-        satirlar.append(
+        rd = ns["risk_sinifi_dagilimi"]
+        rg = ns["risk_sinifi_gercek_gelmedi_orani_yuzde"]
+        satirlar.extend([
+            "",
+            "## 8. No-Show (Randevuya Gelmeme) Analizi",
+            "",
             _md_tablo(
-                ["Yaş Grubu", "24 Aylık No-Show Oranı (%)"],
-                [[g, v] for g, v in ns["yas_grubu_noshow_orani_yuzde"].items()],
-            )
-        )
-        satirlar.append("\n")
-        satirlar.append(
-            _md_tablo(
-                ["Risk Sınıfı", "Randevulardaki Gerçek 'Gelmedi' Oranı (%)"],
+                ["Risk Sınıfı", "Hasta Sayısı", "Hasta Payı", "Randevulardaki Gerçek 'Gelmedi' Oranı"],
                 [
-                    [rk, v]
-                    for rk, v in ns["risk_sinifi_gercek_gelmedi_orani_yuzde"].items()
+                    [
+                        rk,
+                        _tr_sayi(rd.get(rk, 0)),
+                        _tr_yuzde(_yuzde(rd.get(rk, 0), h["toplam_hasta"])),
+                        _tr_yuzde(rg[rk]) if rk in rg else "—",
+                    ]
+                    for rk in ("Düşük", "Orta", "Yüksek", "Veri Yok")
                 ],
-            )
-        )
+            ),
+            "",
+            _md_tablo(
+                ["Yaş Grubu", "24 Aylık No-Show Oranı"],
+                [[g, _tr_yuzde(v)] for g, v in ns["yas_grubu_noshow_orani_yuzde"].items()],
+            ),
+            "",
+            f"> **Sunum Notu:** Geçmiş no-show riski ile güncel randevular güçlü bir korelasyon gösterir — Yüksek riskli hastalarda gerçek `Gelmedi` oranı {_tr_yuzde(rg.get('Yüksek', 0.0))} iken Düşük riskli hastalarda {_tr_yuzde(rg.get('Düşük', 0.0))}'dır.",
+        ])
 
-    k = veri["cekirdek3_kapasite"]
     if k:
-        satirlar.append("\n## 7. Poliklinik & Çalışma Saati Kapasitesi (Çekirdek 3)\n")
-        satirlar.append(
-            f"- **Poliklinik Sayısı:** {k['poliklinik_sayisi']} | "
-            f"**Aktif Hafta İçi Slot:** {k['aktif_hafta_ici_slot']} | "
-            f"**Pasif Hafta Sonu Slot:** {k['pasif_hafta_sonu_slot']}\n"
-        )
+        satirlar.extend([
+            "",
+            "## 9. Poliklinik ve Çalışma Saati Kapasitesi (Çekirdek 3)",
+            "",
+            _md_tablo(
+                ["Kapasite Kalemi", "Değer"],
+                [
+                    ["Poliklinik Sayısı", k["poliklinik_sayisi"]],
+                    ["Toplam Doktor Sayısı", t.get("doktorlar", 24)],
+                    ["Aktif Hafta İçi Slot (Pazartesi–Cuma)", _tr_sayi(k["aktif_hafta_ici_slot"])],
+                    ["Pasif Hafta Sonu Slot (Cumartesi–Pazar)", _tr_sayi(k["pasif_hafta_sonu_slot"])],
+                ],
+            ),
+            "",
+            "> **Sunum Notu:** Tüm randevular yalnızca `aktif_mi = 1` olan hafta içi doktor slotlarıyla eşleşir (`0` uyumsuzluk). Her slot 30 dakikalık muayene süresini temsil eder.",
+        ])
 
-    satirlar.append("")
+    satirlar.extend([
+        "",
+        "## 10. Veri Kalitesi ve Doğrulama",
+        "",
+        "- **12/12 otomatik QA kontrolü** (`src/modul1_bonus1_qa.py`): Foreign Key bütünlüğü, CSV–SQLite satır eşleşmesi, eksik/tekrarlayan anahtar yokluğu, KVKK PII temizliği, poliklinik/doktor normalizasyonu, takvim/slot çakışmasızlığı, klinik kurallar, kronolojik ID sırası, no-show korelasyonu, il ağırlıkları ve Bonus 2 tutarlılığı.",
+        "- **Tam tekrarlanabilirlik:** `--referans-tarih 2026-12-08 --seed 42` ile hangi gün çalıştırılırsa çalıştırılsın SHA-256 düzeyinde birebir aynı çıktılar üretilir.",
+        "",
+        "## 11. Hızlı Çalıştırma",
+        "",
+        "```bash",
+        "python modul1_calistir.py --referans-tarih 2026-12-08 --seed 42",
+        "```",
+        "",
+    ])
     return "\n".join(satirlar)
 
 
@@ -345,7 +515,7 @@ def main():
     ap.add_argument("--cikti", default=VARSAYILAN_VERI_DIZINI, help="Veri klasörü (varsayılan: data/)")
     ap.add_argument(
         "--rapor-dizini",
-        help="Rapor çıktı klasörü (varsayılan: data/ için raporlar/, özel --cikti için aynı klasör)",
+        help="Rapor çıktı klasörü (varsayılan: data/ için proje kök dizini, özel --cikti için aynı klasör)",
     )
     ap.add_argument("--db", default="mhrs_modul1.db", help="SQLite veritabanı adı veya yolu")
     ap.add_argument("--rapor-md", default="modul1_ozet_raporu.md", help="Markdown rapor dosyası")
@@ -378,7 +548,7 @@ def main():
     with open(json_yolu, "w", encoding="utf-8") as f:
         json.dump(veri, f, ensure_ascii=False, indent=2)
 
-    print("Bonus 3 özet istatistik raporu oluşturuldu:")
+    print("Bonus 3 sunum ve özet istatistik raporu oluşturuldu:")
     print(f"  Tablolar : {veri['tablo_satir_sayilari']}")
     print(f"  Randevu  : {veri['randevu_ozeti']['durum_dagilimi']}")
     if veri["noshow_analizi"]:

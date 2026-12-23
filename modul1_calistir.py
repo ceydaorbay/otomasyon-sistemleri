@@ -21,12 +21,12 @@ def main():
     ap.add_argument("--referans-tarih", help="Tam tekrarlanabilirlik için sabit referans tarih (YYYY-MM-DD)")
     kok_dizin = os.path.dirname(os.path.abspath(__file__))
     varsayilan_veri = os.path.join(kok_dizin, "data")
-    varsayilan_rapor = os.path.join(kok_dizin, "raporlar")
+    varsayilan_rapor = kok_dizin
 
     ap.add_argument("--cikti", default=varsayilan_veri, help="Veri çıktı klasörü (varsayılan: data/)")
     ap.add_argument(
         "--rapor-dizini",
-        help="Rapor çıktı klasörü (varsayılan: data/ için raporlar/, özel --cikti için aynı klasör)",
+        help="Rapor çıktı klasörü (varsayılan: data/ için proje kök dizini, özel --cikti için aynı klasör)",
     )
     ap.add_argument("--qa-atla", action="store_true", help="Otomatik QA veri kalitesi kontrolünü atla")
     ap.add_argument("--bonus-atla", action="store_true", help="Bonus 2 ve Bonus 3 adımlarını atla")

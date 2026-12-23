@@ -15,6 +15,8 @@ otomasyon-sistemleri/
 ├── README.md
 ├── .gitignore
 ├── modul1_calistir.py                 # Tek komutla tüm akışı çalıştırır
+├── modul1_ozet_raporu.md              # Bonus 3 sunum hazır özet raporu
+├── modul1_ozet_istatistikler.json     # Bonus 3 yapısal istatistik çıktısı
 ├── src/                               # Tüm Çekirdek ve Bonus Python modülleri
 │   ├── __init__.py
 │   ├── modul1_sabitler.py
@@ -25,15 +27,12 @@ otomasyon-sistemleri/
 │   ├── modul1_bonus2_kronik.py
 │   ├── modul1_bonus3_rapor.py
 │   └── modul1_qa.py
-├── data/                              # Üretilen 7 CSV + SQLite veritabanı
-│   └── mhrs_modul1.db
-└── raporlar/                          # Bonus 3 özet raporları
-    ├── modul1_ozet_raporu.md
-    └── modul1_ozet_istatistikler.json
+└── data/                              # Üretilen 7 CSV + SQLite veritabanı
+    └── mhrs_modul1.db
 ```
 
 ### Çekirdek Görevler (`src/`)
-- `src/modul1_sabitler.py` — Ortak 81 il (nüfus ağırlıklı), 12 poliklinik, 24 normalize doktor (`D001`–`D024`), çalışma saat dilimleri ve varsayılan `data/` / `raporlar/` yolları.
+- `src/modul1_sabitler.py` — Ortak 81 il (nüfus ağırlıklı), 12 poliklinik, 24 normalize doktor (`D001`–`D024`), çalışma saat dilimleri ve varsayılan `data/` / proje kök yolları.
 - `src/modul1_cekirdek1.py` — **Çekirdek 1:** Anonim hasta (`data/hastalar.csv`), doktor (`data/doktorlar.csv`) ve hafta içi çakışmasız randevu (`data/randevular.csv`, `data/mhrs_modul1.db`) tablolarını üretir.
 - `src/modul1_cekirdek2.py` — **Çekirdek 2:** Şikayet metinleri (`data/sikayetler.csv`) ve hasta bazlı geçmiş no-show verilerini (`data/hasta_noshow_gecmisi.csv`) üretir. Tek başına veya `--hastalar` / `--randevular` / `--db` ile Çekirdek 1'e bağlı çalışabilir.
 - `src/modul1_cekirdek3.py` — **Çekirdek 3:** Poliklinik (`data/poliklinikler.csv`) ve doktor çalışma saatleri (`data/doktor_calisma_saatleri.csv`) tablolarını `doktor_id` ilişkisiyle üretir (`WHERE aktif_mi = 1` ile aktif hafta içi slotlar filtrelenir).
@@ -41,7 +40,7 @@ otomasyon-sistemleri/
 ### Tamamlayıcı (Bonus) Görevler & Çalıştırıcı
 - `src/modul1_bonus1_qa.py` *(ve `src/modul1_qa.py`)* — **Bonus 1 (Veri Temizleme QA):** Eksik/tekrarlayan PK, boşluk temizleme (`--temizle`), Foreign Key, KVKK, slot çakışması, Çekirdek 3 ve Bonus 2 tutarlılık kontrollerini çalıştırır.
 - `src/modul1_bonus2_kronik.py` — **Bonus 2:** Hastalara yaşa duyarlı `kronik_hastalik`, `kronik_hastalik_sayisi`, `aciliyet_katsayisi` ve şikayetlere `etkin_aciliyet_skoru` sütunlarını idempotent biçimde ekler.
-- `src/modul1_bonus3_rapor.py` — **Bonus 3:** Veritabanı özet istatistiklerini hesaplar; `raporlar/modul1_ozet_raporu.md` ve `raporlar/modul1_ozet_istatistikler.json` çıktıları üretir.
+- `src/modul1_bonus3_rapor.py` — **Bonus 3:** Veritabanı özet istatistiklerini hesaplar; proje kökünde `modul1_ozet_raporu.md` ve `modul1_ozet_istatistikler.json` çıktıları üretir.
 - `modul1_calistir.py` — Çekirdek 1–3 ve Bonus 1–3 adımlarını sırayla çalıştırıp 7 tabloyu `data/mhrs_modul1.db` içinde birleştirir.
 
 ## Çalıştırma
@@ -60,7 +59,7 @@ python modul1_calistir.py --referans-tarih 2026-12-08 --bonus-atla
 
 ### 2. Bağımsız Çalıştırma (Bağımsızlık İlkesi)
 
-Tüm betikler varsayılan olarak `data/` (ve raporlar için `raporlar/`) klasörünü kullanır; hem doğrudan hem `python -m src.<modül>` şeklinde çalıştırılabilir:
+Tüm betikler varsayılan olarak `data/` (raporlar için proje kök dizinini) kullanır; hem doğrudan hem `python -m src.<modül>` şeklinde çalıştırılabilir:
 
 ```bash
 python src/modul1_cekirdek1.py --referans-tarih 2026-12-08
@@ -82,7 +81,7 @@ python src/modul1_bonus3_rapor.py
 | `data/randevular.csv` / `randevular` | Hafta içi çakışmasız randevular (`Tamamlandı` / `Gelmedi` / `İptal Edildi` / `Onaylandı` / `Beklemede`) |
 | `data/sikayetler.csv` / `sikayetler` | AI Triyaj için şikayet metinleri, aciliyet etiketleri ve `etkin_aciliyet_skoru` |
 | `data/hasta_noshow_gecmisi.csv` / `hasta_noshow_gecmisi` | 24 aylık randevu, iptal ve gelmeme özetleri (`randevular` gözlemleriyle tutarlı) |
-| `raporlar/modul1_ozet_raporu.md` / `raporlar/modul1_ozet_istatistikler.json` | Bonus 3 özet istatistik raporu |
+| `modul1_ozet_raporu.md` / `modul1_ozet_istatistikler.json` | Bonus 3 sunum hazır özet raporu ve yapısal istatistikler |
 
 ## Veritabanı İlişki Diyagramı (ER)
 
